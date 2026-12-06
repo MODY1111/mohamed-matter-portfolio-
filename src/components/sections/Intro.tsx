@@ -98,8 +98,8 @@ export function Intro() {
             <div className="box-counter effectFade fadeUp no-div">
                 <div className="wg-counter">
                     <p className="counter h1 d-flex font-2 letter-space--2">
-                        <span className="number" data-speed="1000" data-to="4">
-                            0
+                        <span className="number" data-speed="1000" data-to="5">
+                            5
                         </span>
                         +
                     </p>
@@ -110,7 +110,7 @@ export function Intro() {
                 <div className="wg-counter">
                     <p className="counter h1 d-flex font-2 letter-space--2">
                         <span className="number" data-speed="1000" data-to={works.length}>
-                            0
+                            {works.length}
                         </span>
                         +
                     </p>

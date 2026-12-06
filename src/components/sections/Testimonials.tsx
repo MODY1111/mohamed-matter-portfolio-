@@ -23,7 +23,7 @@ export function Testimonials() {
             <div className="wg-counter">
               <p className="counter h1 d-flex font-2 letter-space--2 text-black-72">
                 <span className="number" data-speed="1000" data-to={works.length}>
-                  0
+                  {works.length}
                 </span>
                 +
               </p>

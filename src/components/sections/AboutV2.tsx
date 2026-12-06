@@ -35,7 +35,7 @@ export function AboutV2() {
         and design systems
       </h4>
       <p className="s-desc text-black-56 scrolling-effect effectTop">
-        I'm a UI/UX Designer with 4+ years of experience across government, AI, fintech, SaaS,
+        I'm a UI/UX Designer with 5+ years of experience across government, AI, fintech, SaaS,
         <br className="d-none d-lg-block" /> healthcare, mobility, and e-commerce products. <br />
         <br />
         I own the full design process—sitting in on client discovery, running UX research, <br className="d-none d-lg-block" />

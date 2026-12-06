@@ -7,6 +7,8 @@ import { translations } from "@/i18n/translations";
 
 type Status = "idle" | "sending" | "success" | "error";
 
+const linkedin = profile.socials.find((s) => s.label === "LinkedIn");
+
 export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const { lang } = useLanguage();
@@ -96,6 +98,25 @@ export function Contact() {
           </a>
         </div>
       </form>
+      <div className="contact-extra effectFade fadeUp no-div">
+        <p className="relocation text-body-1 letter-space--05">
+          <span className="dot" />
+          {t.contact.relocation}
+        </p>
+        <div className="contact-links">
+          <a
+            href={linkedin?.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="tf-btn animate-btn animate-dark"
+          >
+            <span className="text-body-3">LinkedIn</span>
+          </a>
+          <a href="/Mohamed_Matter_CV.pdf" download className="tf-btn animate-btn animate-dark">
+            <span className="text-body-3">{t.sidebar.downloadCv}</span>
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

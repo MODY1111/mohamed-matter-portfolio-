@@ -12,8 +12,8 @@ export function IntroV2() {
       <div className="box-counter">
         <div className="wg-counter">
           <p className="counter h1 d-flex font-2 letter-space--2 text-black-72">
-            <span className="number" data-speed="1000" data-to="4">
-              0
+            <span className="number" data-speed="1000" data-to="5">
+              5
             </span>
             +
           </p>
@@ -22,7 +22,7 @@ export function IntroV2() {
         <div className="wg-counter">
           <p className="counter h1 d-flex font-2 letter-space--2 text-black-72">
             <span className="number" data-speed="1000" data-to="40">
-              0
+              40
             </span>
             +
           </p>
