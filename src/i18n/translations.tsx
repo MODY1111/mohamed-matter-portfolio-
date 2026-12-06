@@ -24,7 +24,7 @@ export const translations = {
             ),
             desc: (
                 <>
-                    Product Designer with 4+ years of experience across government, AI, fintech, SaaS,
+                    Product Designer with 5+ years of experience across government, AI, fintech, SaaS,
                     <br className="d-none d-lg-block" /> healthcare, mobility, and e-commerce products. <br />
                     <br />
                     The only designer on my team, owning each project from client discovery through <br className="d-none d-lg-block" />
@@ -78,6 +78,7 @@ export const translations = {
             success: "Thanks for reaching out! Your message has been sent — I'll get back to you soon.",
             error: "Something went wrong sending that. Please email me directly instead.",
             subject: (name: string) => `Project enquiry from ${name}`,
+            relocation: "Open to relocating to Germany.",
         },
         footer: {
             quote: "The best interface is the one nobody has to think about.",
@@ -110,7 +111,7 @@ export const translations = {
             ),
             desc: (
                 <>
-                    Produktdesigner mit über 4 Jahren Erfahrung in den Bereichen Behörden, KI, Fintech, SaaS,
+                    Produktdesigner mit über 5 Jahren Erfahrung in den Bereichen Behörden, KI, Fintech, SaaS,
                     <br className="d-none d-lg-block" /> Gesundheitswesen, Mobilität und E-Commerce. <br />
                     <br />
                     Als einziger Designer im Team verantworte ich jedes Projekt – von der Kundenanalyse <br className="d-none d-lg-block" />
@@ -164,6 +165,7 @@ export const translations = {
             success: "Vielen Dank für Ihre Nachricht! Sie wurde erfolgreich gesendet — ich melde mich in Kürze bei Ihnen.",
             error: "Beim Senden ist ein Fehler aufgetreten. Bitte schreiben Sie mir stattdessen direkt eine E-Mail.",
             subject: (name: string) => `Projektanfrage von ${name}`,
+            relocation: "Bereit für einen Umzug nach Deutschland.",
         },
         footer: {
             quote: "Das beste Interface ist das, über das niemand nachdenken muss.",
@@ -196,7 +198,7 @@ export const translations = {
             ),
             desc: (
                 <>
-                    مصمم منتجات أمتلك خبرة تفوق 4 سنوات في قطاعات الحكومة، الذكاء الاصطناعي، التقنية المالية، البرمجيات كخدمة،
+                    مصمم منتجات أمتلك خبرة تفوق 5 سنوات في قطاعات الحكومة، الذكاء الاصطناعي، التقنية المالية، البرمجيات كخدمة،
                     <br className="d-none d-lg-block" /> الرعاية الصحية، التنقل، والتجارة الإلكترونية. <br />
                     <br />
                     المصمم الوحيد في فريقي، مسؤول عن كل مشروع من اكتشاف العميل وحتى التسليم للمطورين — <br className="d-none d-lg-block" />
@@ -250,6 +252,7 @@ export const translations = {
             success: "شكرًا لتواصلك! تم إرسال رسالتك بنجاح، وسأرد عليك قريبًا.",
             error: "حدث خطأ أثناء الإرسال. يرجى مراسلتي مباشرة عبر البريد الإلكتروني.",
             subject: (name: string) => `استفسار مشروع من ${name}`,
+            relocation: "مستعد للانتقال إلى ألمانيا.",
         },
         footer: {
             quote: "أفضل واجهة هي التي لا يحتاج أحد للتفكير فيها.",
