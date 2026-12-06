@@ -1,0 +1,496 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sitt — Care, Booked Beautifully</title><meta name="description" content="A UX case study of Sitt, on-demand babysitters, caregivers and nurses for families in the UAE.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+*{margin:0} html,body{height:100%;background:#FFFFFF;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;box-sizing:border-box}
+body:not(.scroll) #stage>section:not(.on){display:none}
+h1{font-size:96px;font-weight:600} h2{font-size:64px;font-weight:600}
+#nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;font:500 14px 'DM Sans',sans-serif;color:#4D525B;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);padding:6px 8px;border-radius:30px;opacity:.0;transition:opacity .3s}
+body:hover #nav{opacity:1}
+body.scroll{overflow-y:auto;overflow-x:hidden}
+body.scroll #wrap{position:relative;overflow:hidden}
+body.scroll #stage{left:0;top:0}
+body.scroll #nav{display:none}
+#nav button{border:0;background:#121417;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px}
+</style>
+<style>:root {
+  --ink: #121417;
+  --ink2: #2A2E35;
+  --cream: #FFFFFF;
+  --paper: #E3EBF6;
+  --blue: #1E6FE0;
+  --blue-deep: #1A5FCC;
+  --blue-dk: #1557C0;
+  --blue-lt: #7FB2FF;
+  --mute: #4D525B;
+  --mute-dk: #B9C0CA;
+}
+
+section {
+  padding: 128px 128px 160px;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', Arial, sans-serif;
+  box-sizing: border-box;
+  counter-increment: page;
+}
+/* one background for every slide */
+
+/* type scale: 160 / 96 / 56 / 32 / 24 */
+.eyebrow { font-size: 24px; letter-spacing: 4px; text-transform: uppercase; font-weight: 700; color: var(--blue-dk); margin: 0 0 32px; }
+.eyebrow.tight { margin: 0 0 16px; }
+.h1 { font-family: 'Bodoni Moda', Georgia, serif; font-size: 160px; font-weight: 500; line-height: 1; letter-spacing: -3px; margin: 0; }
+.h2 { font-family: 'Bodoni Moda', Georgia, serif; font-size: 96px; font-weight: 500; line-height: 1.06; letter-spacing: -2px; margin: 0; }
+.lede { font-size: 32px; line-height: 1.45; color: var(--mute); margin: 0; }
+
+/* numbered UX notes */
+.points { display: flex; flex-direction: column; margin-top: 40px; }
+.pt { display: flex; gap: 28px; padding: 22px 0; border-top: 1px solid rgba(18,20,23,0.18); }
+.pt .num { font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 56px; line-height: 1; color: var(--blue); width: 72px; flex: none; margin: 0; }
+.pt .pt-h { font-size: 32px; font-weight: 700; line-height: 1.2; margin: 0 0 8px; }
+.pt .pt-t { font-size: 24px; line-height: 1.45; color: var(--mute); margin: 0; }
+
+/* phones */
+.phone { border: 10px solid var(--ink); border-radius: 48px; object-fit: cover; background: #FBFBFA; box-shadow: 0 40px 80px rgba(18,20,23,0.22); }
+.dark .phone { border: 10px solid var(--ink2); box-shadow: 0 40px 90px rgba(0,0,0,0.5); }
+.phone-fit { object-fit: contain; }
+
+/* iPhone 17 Pro style frame: silver aluminium edge, black bezel, Dynamic Island, side buttons */
+.iphone { position: relative; padding: 4px; background: linear-gradient(150deg, #F1F2F4 0%, #A3A8B0 32%, #F6F7F8 55%, #8A8F98 80%, #D5D8DC 100%); box-shadow: 0 40px 80px rgba(18,20,23,0.25); flex: none; }
+.iphone .bezel { padding: 10px; background: #0A0A0B; }
+.iphone .screen { display: block; object-fit: cover; background: #FBFBFA; overflow: hidden; }
+.iphone .screen img { display: block; }
+section.vc { display: flex; flex-direction: column; justify-content: center; }
+section.vsb { display: flex; flex-direction: column; justify-content: space-between; }
+.iphone .screen-fit { object-fit: contain; }
+.iphone .island { position: absolute; background: #0A0A0B; border-radius: 20px; }
+.iphone .btn { position: absolute; width: 4px; background: #9097A0; border-radius: 2px; }
+.s320 { border-radius: 60px; }
+.s320 .bezel { border-radius: 56px; }
+.s320 .screen { border-radius: 46px; }
+.s320 .island { left: 129px; top: 23px; width: 90px; height: 26px; }
+.s320 .b1 { left: -3px; top: 140px; height: 34px; }
+.s320 .b2 { left: -3px; top: 196px; height: 60px; }
+.s320 .b3 { left: -3px; top: 270px; height: 60px; }
+.s320 .b4 { left: 347px; top: 216px; height: 90px; }
+.s300 { border-radius: 56px; }
+.s300 .bezel { border-radius: 52px; }
+.s300 .screen { border-radius: 43px; }
+.s300 .island { left: 121px; top: 22px; width: 86px; height: 25px; }
+.s300 .b1 { left: -3px; top: 132px; height: 32px; }
+.s300 .b2 { left: -3px; top: 186px; height: 56px; }
+.s300 .b3 { left: -3px; top: 254px; height: 56px; }
+.s300 .b4 { left: 327px; top: 204px; height: 86px; }
+.s240 { border-radius: 48px; }
+.s240 .bezel { border-radius: 44px; }
+.s240 .screen { border-radius: 35px; }
+.s240 .island { left: 99px; top: 20px; width: 70px; height: 21px; }
+.s240 .b1 { left: -3px; top: 106px; height: 26px; }
+.s240 .b2 { left: -3px; top: 150px; height: 45px; }
+.s240 .b3 { left: -3px; top: 205px; height: 45px; }
+.s240 .b4 { left: 267px; top: 164px; height: 70px; }
+
+.cap { font-size: 24px; line-height: 1.35; color: var(--mute); margin: 14px 0 0; text-align: center; }
+.cap b { color: var(--ink); }
+
+/* layouts */
+.split { display: flex; gap: 64px; align-items: center; height: 792px; }
+.split .txt { width: 880px; flex: none; }
+.phones { display: flex; gap: 24px; flex: 1; justify-content: center; align-items: center; }
+.head { display: flex; justify-content: space-between; align-items: baseline; }
+.head .eyebrow { margin: 0; }
+.row { display: flex; justify-content: space-around; margin-top: 48px; }
+.col { display: flex; flex-direction: column; align-items: center; width: 480px; }
+
+/* footer */
+.folio { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; }
+.folio p { font-size: 24px; color: var(--mute); margin: 0; letter-spacing: 1px; }
+
+/* motion: plain rules are the finished look */
+@keyframes rise { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: translateY(0px); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.rise { animation: rise 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 130ms); }
+.fade { animation: fade 900ms ease both; animation-delay: calc(var(--i, 0) * 130ms); }
+
+/* cover */
+.cover-block { position: absolute; left: 1180px; top: 0px; width: 740px; height: 1080px; background: var(--cream); }
+.cover .h1 { width: 920px; margin-top: 8px; letter-spacing: -4px; }
+.cover-lede { width: 800px; margin-top: 36px; }
+.hero-stats { display: flex; gap: 56px; margin-top: 28px; padding-top: 20px; border-top: 2px solid var(--ink); width: 860px; }
+.hero-stats .hs-n { font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 48px; line-height: 1; color: var(--blue-dk); margin: 0 0 8px; }
+.hero-stats .hs-t { font-size: 24px; color: var(--mute); margin: 0; }
+.cv { position: absolute; }
+.cv1 { left: 1040px; top: 250px; transform: rotate(-8deg); }
+.cv3 { left: 1464px; top: 262px; transform: rotate(8deg); }
+.cv2 { left: 1166px; top: 104px; }
+.s380 { border-radius: 70px; }
+.s380 .bezel { border-radius: 66px; }
+.s380 .screen { border-radius: 55px; }
+.s380 .island { left: 151px; top: 27px; width: 106px; height: 31px; }
+.s380 .b1 { left: -3px; top: 166px; height: 40px; }
+.s380 .b2 { left: -3px; top: 232px; height: 72px; }
+.s380 .b3 { left: -3px; top: 320px; height: 72px; }
+.s380 .b4 { left: 407px; top: 256px; height: 108px; }
+.cover .iphone { box-shadow: 0 50px 100px rgba(18,20,23,0.28); }
+
+/* hero v3: centered headline, staggered phone row bleeding off the bottom */
+section.hero { padding: 96px 128px 0; }
+.hero .eyebrow { text-align: center; }
+.hero-h { font-family: 'Bodoni Moda', Georgia, serif; font-size: 160px; font-weight: 500; line-height: 1; letter-spacing: -4px; margin: 0; text-align: center; }
+.hero-lede { font-size: 32px; line-height: 1.45; color: var(--mute); margin: 24px 0 0; text-align: center; }
+.hero-band { width: 1664px; height: 500px; overflow: hidden; margin-top: 48px; }
+.hero-row { display: flex; justify-content: space-between; align-items: flex-start; }
+.hp-o { margin-top: 128px; }
+.hp-m { margin-top: 56px; }
+.hp-c { margin-top: 0px; }
+.hero .iphone { box-shadow: 0 30px 60px rgba(18,20,23,0.18); }
+
+/* hero v4: fashion-magazine cover */
+.mag-mast { position: absolute; left: 128px; top: 24px; width: 1664px; margin: 0; font-family: 'Bodoni Moda', Georgia, serif; font-size: 400px; font-weight: 600; line-height: 1; letter-spacing: 24px; text-align: center; color: var(--ink); }
+.mag-phone { position: absolute; left: 756px; top: 226px; }
+.mag-phone .iphone { box-shadow: 0 50px 110px rgba(18,20,23,0.32); }
+.mag-left { position: absolute; left: 128px; top: 470px; width: 540px; }
+.mag-left .eyebrow { margin: 0 0 20px; }
+.mag-h { font-family: 'Bodoni Moda', Georgia, serif; font-size: 96px; font-weight: 500; line-height: 1; letter-spacing: -2px; margin: 0; }
+.mag-lede { font-size: 24px; line-height: 1.45; color: var(--mute); margin: 24px 0 0; width: 460px; }
+.mag-right { position: absolute; left: 1272px; top: 470px; width: 520px; }
+.mag-line { border-top: 2px solid var(--ink); padding: 16px 0 24px; }
+.mag-line .ml-n { font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 56px; line-height: 1; color: var(--blue-dk); margin: 0 0 6px; text-align: right; }
+.mag-line .ml-t { font-size: 24px; line-height: 1.35; color: var(--ink); margin: 0; text-align: right; }
+.mag-tag { position: absolute; left: 1106px; top: 300px; font-size: 24px; font-weight: 700; background: var(--blue-deep); color: var(--cream); padding: 14px 26px; border-radius: 40px; margin: 0; white-space: nowrap; transform: rotate(6deg); }
+.pill { position: absolute; font-size: 24px; font-weight: 700; background: var(--ink); color: var(--cream); padding: 16px 28px; border-radius: 40px; margin: 0; white-space: nowrap; }
+.pill-blue { background: var(--blue-deep); }
+
+/* story */
+.story-grid { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 16px; }
+.clock { font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 320px; line-height: 0.9; color: var(--blue); margin: 0; letter-spacing: -8px; }
+.story-lede { width: 1160px; margin-top: 72px; }
+
+/* fears */
+.fears { display: flex; gap: 64px; }
+.fear { flex: 1; border-top: 2px solid var(--ink); padding-top: 28px; }
+.fear .f-num { font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 96px; line-height: 1; color: var(--blue-dk); margin: 0 0 16px; }
+.fear .f-h { font-size: 32px; font-weight: 700; margin: 0 0 16px; }
+.fear .f-q { font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 32px; line-height: 1.35; margin: 0 0 24px; }
+.fear .f-a { font-size: 24px; line-height: 1.45; color: var(--mute); margin: 0; }
+
+/* goal */
+.goal-h { width: 1400px; margin-top: 8px; }
+.goal-four { position: absolute; left: 1392px; top: 40px; font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 400px; line-height: 1; color: #C7D8F2; margin: 0; width: 400px; text-align: right; }
+
+/* journey */
+.journey-svg { margin-top: 32px; }
+.stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; margin-top: 8px; }
+.stage .s-num { font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 56px; line-height: 1; color: var(--blue); margin: 0 0 12px; }
+.stage .s-h { font-size: 32px; font-weight: 700; margin: 0 0 8px; }
+.stage .s-feel { font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 32px; color: var(--blue-dk); margin: 0 0 8px; }
+.stage .s-t { font-size: 24px; line-height: 1.4; color: var(--mute); margin: 0; }
+
+/* care variants */
+.care-txt { width: 560px; flex: none; }
+.care-row { display: flex; gap: 28px; width: 1040px; flex: none; justify-content: space-between; }
+.care-row .col { width: 328px; }
+.care-row .cap { margin-top: 24px; }
+
+/* principles */
+.grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 72px 56px; }
+.pr { border-top: 2px solid var(--ink); padding-top: 24px; }
+.pr .pr-n { font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 56px; line-height: 1; color: var(--blue-dk); margin: 0 0 12px; }
+.pr .pr-h { font-size: 32px; font-weight: 700; margin: 0 0 10px; }
+.pr .pr-t { font-size: 24px; line-height: 1.45; color: var(--mute); margin: 0; }
+
+/* visual language */
+.swatches { display: flex; gap: 32px; }
+.sw { width: 210px; flex: none; }
+.chip { height: 300px; border-radius: 28px; margin-bottom: 20px; }
+.chip-line { border: 2px solid rgba(18,20,23,0.12); }
+.sw .sw-h { font-size: 24px; font-weight: 700; margin: 0 0 4px; }
+.sw .sw-t { font-size: 24px; line-height: 1.35; color: var(--mute); margin: 0; }
+
+/* close */
+.close-block { position: absolute; left: 1240px; top: 0px; width: 680px; height: 1080px; background: var(--cream); }
+.close .h1 { width: 1000px; margin-top: 24px; }
+.close-lede { width: 900px; margin-top: 48px; }
+.cl { position: absolute; left: 1380px; top: 150px; transform: rotate(5deg); }
+
+/* hero v5: story opener */
+.st-eyebrow { position: absolute; left: 128px; top: 112px; margin: 0; }
+.st-clock { position: absolute; left: 116px; top: 150px; margin: 0; font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 300px; line-height: 1; letter-spacing: -8px; color: var(--blue); }
+.st-clock span { font-size: 56px; letter-spacing: 2px; font-style: normal; color: var(--ink); margin-left: 16px; }
+.st-h { position: absolute; left: 128px; top: 480px; width: 1160px; margin: 0; font-family: 'Bodoni Moda', Georgia, serif; font-size: 80px; font-weight: 500; line-height: 1.04; letter-spacing: -2px; }
+.st-h i { color: var(--blue-dk); }
+.st-lede { position: absolute; left: 128px; top: 694px; width: 820px; margin: 0; font-size: 28px; line-height: 1.45; color: var(--mute); }
+.st-line { position: absolute; left: 128px; top: 868px; width: 1000px; display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; }
+.st-line::before { content: ''; position: absolute; left: 9px; right: 9px; top: 9px; border-top: 2px dashed rgba(18,20,23,0.35); }
+.st-line li { position: relative; width: 160px; font-size: 22px; line-height: 1.3; color: var(--mute); }
+.st-line li:last-child { text-align: right; }
+.st-line li::before { content: ''; display: block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); background: var(--cream); margin-bottom: 16px; }
+.st-line li:last-child::before { margin-left: auto; }
+.st-line li.on::before { background: var(--blue); border-color: var(--blue); box-shadow: 0 0 0 8px rgba(30,111,224,0.18); }
+.st-line li b { display: block; font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 30px; color: var(--ink); font-weight: 500; }
+.st-line li.on b { color: var(--blue); }
+.st-phone { position: absolute; left: 1320px; top: 112px; transform: rotate(4deg); }
+.st-phone .iphone { box-shadow: 0 60px 120px rgba(18,20,23,0.22); }
+.st-notif { position: absolute; left: 1100px; top: 300px; width: 470px; box-sizing: border-box; padding: 22px 26px; border-radius: 30px; background: #FFFFFF; border: 1px solid rgba(18,20,23,0.08); box-shadow: 0 30px 70px rgba(18,20,23,0.22); }
+.st-notif .nt-top { display: flex; justify-content: space-between; font-size: 20px; color: var(--mute); margin: 0 0 8px; letter-spacing: 0.5px; }
+.st-notif .nt-who { font-size: 26px; font-weight: 700; margin: 0 0 4px; }
+.st-notif .nt-msg { font-size: 26px; line-height: 1.35; margin: 0; }
+.st-tag { position: absolute; left: 1500px; top: 852px; margin: 0; font-size: 24px; font-weight: 700; background: var(--ink); color: var(--cream); padding: 14px 26px; border-radius: 40px; white-space: nowrap; transform: rotate(-4deg); }
+.folio p.voice { font-family: 'Bodoni Moda', Georgia, serif; font-style: italic; font-size: 26px; color: var(--ink); letter-spacing: 0; }
+</style></head><body><div id="wrap"><div id="stage"><section id="cover" data-transition="fade">
+<p class="eyebrow st-eyebrow fade">Sitt · A care story in 78 minutes</p>
+<p class="st-clock fade" style="--i:1">7:42<span>AM</span></p>
+<h1 class="st-h rise" style="--i:2">Her nanny just cancelled.<br><i>Her meeting is at nine.</i></h1>
+<p class="st-lede rise" style="--i:3">Meet Maria, a working mother in Abu Dhabi. Follow her morning to see how Sitt turns panic into peace of mind, one calm screen at a time.</p>
+<ul class="st-line rise" style="--i:4">
+<li class="on"><b>7:42</b>Cancelled</li>
+<li><b>7:43</b>Discover</li>
+<li><b>7:48</b>Book</li>
+<li><b>8:20</b>Track</li>
+<li><b>9:00</b>Meeting</li>
+</ul>
+<div class="st-phone rise" style="--i:2"><div class="iphone s380"><div class="bezel"><div class="screen" style="width:380px; height:826px"><img style="width:380px; height:1608px" src="/sitt/img/f_home1.png" alt="Sitt home screen greeting Maria"></div></div><div class="island"></div><div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div><div class="btn b4"></div></div></div>
+<div class="st-notif rise" style="--i:5"><p class="nt-top"><span>MESSAGES</span><span>7:42 AM</span></p><p class="nt-who">Grace (Nanny)</p><p class="nt-msg">So sorry Maria, I can’t come in today.</p></div>
+<p class="st-tag fade" style="--i:7">7:43 · She opens Sitt</p>
+
+</section>
+<section id="story" class="dark vc">
+<p class="eyebrow fade">7:42 AM · What Maria is up against</p>
+<div class="story-grid">
+<h2 class="h2 rise" style="--i:1">Her son has a fever.<br>No one picks up.<br><i>She has 78 minutes.</i></h2>
+<p class="clock fade" style="--i:3">78<span style="font-size:56px; letter-spacing:2px; font-style:normal; color:var(--ink); margin-left:12px">min</span></p>
+</div>
+<p class="lede story-lede rise" style="--i:4">Group chats go quiet and the usual numbers don’t answer. Maria needs someone she can trust, at home, before nine. Every design decision that follows is measured against these 78 minutes.</p>
+<div class="folio"><p class="voice">Maria · “Who can I even call at this hour?”</p><p>7:42 AM</p></div>
+
+</section>
+<section id="fears" class="pale vsb">
+<div>
+<p class="eyebrow">The real brief</p>
+<h2 class="h2">Three fears behind<br><i>every booking.</i></h2>
+</div>
+<div class="fears">
+<div class="fear rise" style="--i:1">
+<p class="f-num">01</p>
+<h3 class="f-h">Trust</h3>
+<p class="f-q">“Who is this person coming into my home?”</p>
+<p class="f-a">Sitt answers with faces, verified certificates and real reviews.</p>
+</div>
+<div class="fear rise" style="--i:2">
+<p class="f-num">02</p>
+<h3 class="f-h">Time</h3>
+<p class="f-q">“Can someone come now, not next week?”</p>
+<p class="f-a">Sitt answers with a Now or Later choice and a four-step booking.</p>
+</div>
+<div class="fear rise" style="--i:3">
+<p class="f-num">03</p>
+<h3 class="f-h">Control</h3>
+<p class="f-q">“What is happening while I’m not there?”</p>
+<p class="f-a">Sitt answers with live tracking, service progress, call and chat.</p>
+</div>
+</div>
+<div class="folio"><p class="voice">Maria · “Can I trust a stranger with my son?”</p><p>7:42 AM</p></div>
+
+</section>
+<section id="goal" class="accent vc" data-transition="fade">
+<p class="goal-four fade" style="--i:3">4</p>
+<p class="eyebrow fade">The design goal</p>
+<h2 class="h1 goal-h rise" style="--i:1">Turn the hardest call of a parent’s day into <i>four calm steps.</i></h2>
+<div class="folio"><p class="voice">Maria · “Just tell me where to tap.”</p><p>The goal</p></div>
+
+</section>
+<section id="journey">
+<p class="eyebrow">The journey</p>
+<h2 class="h2">From anxious to rewarded,<br><i>in five moves.</i></h2>
+<svg class="journey-svg fade" style="--i:1" width="1664" height="200" viewBox="0 0 1664 200" aria-label="Emotion curve rising from anxious at Discover to rewarded at Return">
+<line x1="0" y1="185" x2="1664" y2="185" stroke="#121417" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="6 10"/>
+<path d="M166 170 C 300 170, 380 135, 499 130 C 620 125, 720 100, 832 95 C 950 90, 1050 60, 1165 55 C 1280 50, 1400 28, 1498 25" fill="none" stroke="#1E6FE0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="166" cy="170" r="14" fill="#1E6FE0" stroke="#FFFFFF" stroke-width="6"/>
+<circle cx="499" cy="130" r="14" fill="#1E6FE0" stroke="#FFFFFF" stroke-width="6"/>
+<circle cx="832" cy="95" r="14" fill="#1E6FE0" stroke="#FFFFFF" stroke-width="6"/>
+<circle cx="1165" cy="55" r="14" fill="#1E6FE0" stroke="#FFFFFF" stroke-width="6"/>
+<circle cx="1498" cy="25" r="18" fill="#121417" stroke="#FFFFFF" stroke-width="6"/>
+</svg>
+<div class="stages">
+<div class="stage rise" style="--i:2"><p class="s-num">01</p><h3 class="s-h">Discover</h3><p class="s-feel">Anxious</p><p class="s-t">Home, services and offers</p></div>
+<div class="stage rise" style="--i:3"><p class="s-num">02</p><h3 class="s-h">Trust</h3><p class="s-feel">Reassured</p><p class="s-t">Sitter list and profile</p></div>
+<div class="stage rise" style="--i:4"><p class="s-num">03</p><h3 class="s-h">Book</h3><p class="s-feel">In control</p><p class="s-t">Four-step flow and confirmation</p></div>
+<div class="stage rise" style="--i:5"><p class="s-num">04</p><h3 class="s-h">Track</h3><p class="s-feel">Relieved</p><p class="s-t">Live map, arrival, chat</p></div>
+<div class="stage rise" style="--i:6"><p class="s-num">05</p><h3 class="s-h">Return</h3><p class="s-feel">Rewarded</p><p class="s-t">Points, wallet, notifications</p></div>
+</div>
+<div class="folio"><p class="voice">Maria · “Get me from panic to my meeting.”</p><p>7:42 → 9:00</p></div>
+
+</section>
+<section id="discover">
+<div class="split">
+<div class="txt">
+<p class="eyebrow">Chapter I · Discover · 7:43 AM</p>
+<h2 class="h2">One calm screen for everything.</h2>
+<div class="points">
+<div class="pt rise" style="--i:1"><p class="num">01</p><div><h3 class="pt-h">Status sits on top</h3><p class="pt-t">A live booking card, “Your sitter has arrived”, is never more than a glance away.</p></div></div>
+<div class="pt rise" style="--i:2"><p class="num">02</p><div><h3 class="pt-h">Four services, four tints</h3><p class="pt-t">Babysitter, caregiving, elderly and post-surgical care each own a colour she learns once.</p></div></div>
+<div class="pt rise" style="--i:3"><p class="num">03</p><div><h3 class="pt-h">Two ways in</h3><p class="pt-t">Start from a deal, like 30% off, or from a familiar face in the sitter rows below.</p></div></div>
+</div>
+</div>
+<div class="phones">
+<div class="iphone s320 rise" style="--i:2"><div class="bezel"><div class="screen" style="width:320px; height:696px"><img style="width:320px; height:1354px" src="/sitt/img/f_home1.png" alt="Home screen with services grid, care plan offer and sitters"></div></div><div class="island"></div><div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div><div class="btn b4"></div></div>
+<div class="iphone s320 rise" style="--i:3"><div class="bezel"><div class="screen" style="width:320px; height:696px"><img style="width:320px; height:753px" src="/sitt/img/f_p109.png" alt="Home screen with live sitter-arrived card and discounts"></div></div><div class="island"></div><div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div><div class="btn b4"></div></div>
+</div>
+</div>
+<div class="folio"><p class="voice">Maria · “I just need someone. Now.”</p><p>7:43 AM</p></div>
+
+</section>
+<section id="trust" class="pale">
+<div class="split">
+<div class="phones">
+<div class="iphone s320 rise" style="--i:1"><div class="bezel"><div class="screen" style="width:320px; height:696px"><img style="width:320px; height:1029px" src="/sitt/img/f_p39.png" alt="Sitter list grouped by service with ratings"></div></div><div class="island"></div><div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div><div class="btn b4"></div></div>
+<div class="iphone s320 rise" style="--i:2"><div class="bezel"><div class="screen" style="width:320px; height:696px"><img style="width:320px; height:953px" src="/sitt/img/profilelong.png" alt="Sitter profile with certificates and reviews"></div></div><div class="island"></div><div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div><div class="btn b4"></div></div>
+</div>
+<div class="txt">
+<p class="eyebrow">Chapter I · Trust · 7:46 AM</p>
+<h2 class="h2">Trust is designed, not declared.</h2>
+<div class="points">
+<div class="pt rise" style="--i:3"><p class="num">01</p><div><h3 class="pt-h">Faces before forms</h3><p class="pt-t">Every sitter leads with a photo, a star rating and a review count.</p></div></div>
+<div class="pt rise" style="--i:4"><p class="num">02</p><div><h3 class="pt-h">Proof, not promises</h3><p class="pt-t">CPR and Child Development certificates show issuer, date and a Verified badge.</p></div></div>
+<div class="pt rise" style="--i:5"><p class="num">03</p><div><h3 class="pt-h">One clear next step</h3><p class="pt-t">Reviews name the service they were for, then a single black button: Book Jamila.</p></div></div>
+</div>
+</div>
+</div>
+<div class="folio"><p class="voice">Maria · “Verified, 20 bookings, 4.9. Okay.”</p><p>7:46 AM</p></div>
+
+</section>
+<section id="book">
+<p class="eyebrow tight">Chapter II · Book · 7:48 AM</p>
+<h2 class="h2">Four steps. One question at a time.</h2>
+<div class="row">
+<div class="col rise" style="--i:1"><div class="iphone s240"><div class="bezel"><div class="screen" style="width:240px; height:521px"><img style="width:240px; height:526px" src="/sitt/img/f_n63.png" alt="Step 2: nurse gender and qualification"></div></div><div class="island"></div><div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div><div class="btn b4"></div></div><p class="cap"><b>Step 2 · Preferences</b><br>Gender and qualification, single tap</p></div>
+<div class="col rise" style="--i:2"><div class="iphone s240"><div class="bezel"><div class="screen" style="width:240px; height:521px"><img style="width:240px; height:915px" src="/sitt/img/f_n65.png" alt="Step 3: frequency and duration with live total"></div></div><div class="island"></div><div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div><div class="btn b4"></div></div><p class="cap"><b>Step 3 · Frequency &amp; hours</b><br>Discounts shown, total updates live</p></div>
+<div class="col rise" style="--i:3"><div class="iphone s240"><div class="bezel"><div class="screen" style="width:240px; height:521px"><img style="width:240px; height:547px" src="/sitt/img/f_n66.png" alt="Step 4: choose family member and address"></div></div><div class="island"></div><div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div><div class="btn b4"></div></div><p class="cap"><b>Step 4 · Who &amp; where</b><br>Saved family and addresses</p></div>
+<div class="col rise" style="--i:4"><div class="iphone s240"><div class="bezel"><img class="screen screen-fit" style="width:240px; height:521px" src="/sitt/img/datetime.png" alt="Book later: date and time picker"></div><div class="island"></div><div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div><div class="btn b4"></div></div><p class="cap"><b>Or book later</b><br>Calendar and time grid for planners</p></div>
+</div>
+<div class="folio"><p class="voice">Maria · “One question at a time. I can do this.”</p><p>7:48 AM</p></div>
+
+</section>
+<section id="confirm" class="pale">
+<div class="split">
+<div class="txt">
+<p class="eyebrow">Chapter II · Confirm · 7:51 AM</p>
+<h2 class="h2">Review without going back.</h2>
+<div class="points">
+<div class="pt rise" style="--i:1"><p class="num">01</p><div><h3 class="pt-h">Edit in place</h3><p class="pt-t">Every detail carries its own Change link, so a correction never restarts the flow.</p></div></div>
+<div class="pt rise" style="--i:2"><p class="num">02</p><div><h3 class="pt-h">One page to pay</h3><p class="pt-t">Apple Pay, saved cards, wallet balance, a tip and vouchers live together.</p></div></div>
+<div class="pt rise" style="--i:3"><p class="num">03</p><div><h3 class="pt-h">Instant payoff</h3><p class="pt-t">Booking Confirmed shows +120 points and her progress to the next reward.</p></div></div>
+</div>
+</div>
+<div class="phones">
+<div class="iphone s320 rise" style="--i:2"><div class="bezel"><img class="screen" style="width:320px; height:696px" src="/sitt/img/confirm.png" alt="Confirm booking screen with service details, payment, tip and rewards"></div><div class="island"></div><div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div><div class="btn b4"></div></div>
+<div class="iphone s320 rise" style="--i:3"><div class="bezel"><img class="screen" style="width:320px; height:696px" src="/sitt/img/done.png" alt="Booking confirmed with +120 points earned"></div><div class="island"></div><div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div><div class="btn b4"></div></div>
+</div>
+</div>
+<div class="folio"><p class="voice">Maria · “I know exactly what I’m paying.”</p><p>7:51 AM</p></div>
+
+</section>
+<section id="live" class="dark" data-transition="fade">
+<div class="split">
+<div class="phones">
+<div class="iphone s320 rise" style="--i:1"><div class="bezel"><div class="screen" style="width:320px; height:696px"><img style="width:320px; height:791px" src="/sitt/img/f_map.png" alt="Live tracking map with ETA and On the way status"></div></div><div class="island"></div><div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div><div class="btn b4"></div></div>
+<div class="iphone s320 rise" style="--i:2"><div class="bezel"><div class="screen" style="width:320px; height:696px"><img style="width:320px; height:700px" src="/sitt/img/f_arrived.png" alt="Sitter has arrived screen with service progress"></div></div><div class="island"></div><div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div><div class="btn b4"></div></div>
+</div>
+<div class="txt">
+<p class="eyebrow">Chapter III · Track · 8:20 AM</p>
+<h2 class="h2">The minutes that matter most.</h2>
+<div class="points">
+<div class="pt rise" style="--i:3"><p class="num">01</p><div><h3 class="pt-h">One question, answered</h3><p class="pt-t">An ETA ring and an On the way pill tell Maria exactly when help arrives.</p></div></div>
+<div class="pt rise" style="--i:4"><p class="num">02</p><div><h3 class="pt-h">Arrival is an event</h3><p class="pt-t">“Your sitter has arrived” takes the top of the screen: tap to start.</p></div></div>
+<div class="pt rise" style="--i:5"><p class="num">03</p><div><h3 class="pt-h">Calm control</h3><p class="pt-t">Progress, time elapsed and status, with Call and Chat one thumb away.</p></div></div>
+</div>
+</div>
+</div>
+<div class="folio"><p class="voice">Maria · “She’s eight minutes away.”</p><p>8:20 AM</p></div>
+
+</section>
+<section id="care">
+<div class="split">
+<div class="care-txt">
+<p class="eyebrow">Chapter III · Track</p>
+<h2 class="h2">One layout, every kind of care.</h2>
+<p class="lede" style="margin-top:40px">The live screen keeps the same structure for every service and swaps only the illustration, so a family recognises their booking at a glance.</p>
+</div>
+<div class="care-row">
+<div class="col rise" style="--i:1"><div class="iphone s300"><div class="bezel"><div class="screen" style="width:300px; height:652px"><img style="width:300px; height:657px" src="/sitt/img/f_arrived.png" alt="Live screen with babysitting illustration"></div></div><div class="island"></div><div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div><div class="btn b4"></div></div><p class="cap"><b>Babysitting</b></p></div>
+<div class="col rise" style="--i:2"><div class="iphone s300"><div class="bezel"><div class="screen" style="width:300px; height:652px"><img style="width:300px; height:657px" src="/sitt/img/f_care.png" alt="Live screen with caregiving illustration"></div></div><div class="island"></div><div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div><div class="btn b4"></div></div><p class="cap"><b>Caregiving</b></p></div>
+<div class="col rise" style="--i:3"><div class="iphone s300"><div class="bezel"><div class="screen" style="width:300px; height:652px"><img style="width:300px; height:657px" src="/sitt/img/f_surg2.png" alt="Live screen with post-surgical care illustration"></div></div><div class="island"></div><div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div><div class="btn b4"></div></div><p class="cap"><b>Post-surgical care</b></p></div>
+</div>
+</div>
+<div class="folio"><p class="voice">Maria · “Same screen, whatever care we need.”</p><p>Track</p></div>
+
+</section>
+<section id="reward" class="pale">
+<p class="eyebrow tight">Chapter IV · Return</p>
+<h2 class="h2">Coming back feels like a reward.</h2>
+<div class="row">
+<div class="col rise" style="--i:1"><div class="iphone s240"><div class="bezel"><div class="screen" style="width:240px; height:521px"><img style="width:240px; height:513px" src="/sitt/img/f_r105.png" alt="Rewards screen with Gold tier and points history"></div></div><div class="island"></div><div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div><div class="btn b4"></div></div><p class="cap"><b>Rewards</b><br>Gold tier, history, next-tier progress</p></div>
+<div class="col rise" style="--i:2"><div class="iphone s240"><div class="bezel"><div class="screen" style="width:240px; height:521px"><img style="width:240px; height:593px" src="/sitt/img/f_notif.png" alt="Notifications filtered by bookings, offers and updates"></div></div><div class="island"></div><div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div><div class="btn b4"></div></div><p class="cap"><b>Notifications</b><br>Filtered, each with one clear action</p></div>
+<div class="col rise" style="--i:3"><div class="iphone s240"><div class="bezel"><div class="screen" style="width:240px; height:521px"><img style="width:240px; height:541px" src="/sitt/img/f_wallet.png" alt="Wallet with balance and recent transactions"></div></div><div class="island"></div><div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div><div class="btn b4"></div></div><p class="cap"><b>Wallet</b><br>Balance, spend and refunds in plain view</p></div>
+</div>
+<div class="folio"><p class="voice">Maria · “Next time will be even easier.”</p><p>Later that week</p></div>
+
+</section>
+<section id="principles" class="vsb">
+<div>
+<p class="eyebrow">What holds it together</p>
+<h2 class="h2">Six UX principles <i>behind Sitt.</i></h2>
+</div>
+<div class="grid6">
+<div class="pr rise" style="--i:1"><p class="pr-n">01</p><h3 class="pr-h">One question per screen</h3><p class="pr-t">The booking stepper never asks for two decisions at once.</p></div>
+<div class="pr rise" style="--i:2"><p class="pr-n">02</p><h3 class="pr-h">Faces before forms</h3><p class="pr-t">People choose people: photos, ratings and reviews lead every list.</p></div>
+<div class="pr rise" style="--i:3"><p class="pr-n">03</p><h3 class="pr-h">Status beats search</h3><p class="pr-t">Whatever is live, a sitter on the way or a service in progress, sits on top.</p></div>
+<div class="pr rise" style="--i:4"><p class="pr-n">04</p><h3 class="pr-h">Edit in place</h3><p class="pr-t">Every confirmed detail can be changed right where it is shown.</p></div>
+<div class="pr rise" style="--i:5"><p class="pr-n">05</p><h3 class="pr-h">Colour is wayfinding</h3><p class="pr-t">Each service owns a tint, from the home tile to the sitter row.</p></div>
+<div class="pr rise" style="--i:6"><p class="pr-n">06</p><h3 class="pr-h">Reward completion</h3><p class="pr-t">Bookings end with points, progress and a reason to come back.</p></div>
+</div>
+<div class="folio"><p>Sitt · The Care Edit</p><p>Principles</p></div>
+
+</section>
+<section id="visual" class="pale vsb">
+<div>
+<p class="eyebrow">The visual language</p>
+<h2 class="h2">Soft where it reassures.<br><i>Black where it decides.</i></h2>
+</div>
+<div class="swatches">
+<div class="sw rise" style="--i:1"><div class="chip" style="background:#111214"></div><p class="sw-h">Ink</p><p class="sw-t">Primary actions: Book, Continue, Place order</p></div>
+<div class="sw rise" style="--i:2"><div class="chip" style="background:#1A8CFF"></div><p class="sw-h">Sitt blue</p><p class="sw-t">Status, selection and links</p></div>
+<div class="sw rise" style="--i:3"><div class="chip chip-line" style="background:#CFE5FF"></div><p class="sw-h">Sky</p><p class="sw-t">Babysitting</p></div>
+<div class="sw rise" style="--i:4"><div class="chip chip-line" style="background:#F7D4F2"></div><p class="sw-h">Blush</p><p class="sw-t">Caregiving</p></div>
+<div class="sw rise" style="--i:5"><div class="chip chip-line" style="background:#CFEFDA"></div><p class="sw-h">Mint</p><p class="sw-t">Post-surgical care</p></div>
+<div class="sw rise" style="--i:6"><div class="chip chip-line" style="background:#E2D6F7"></div><p class="sw-h">Lilac</p><p class="sw-t">Elderly care</p></div>
+<div class="sw rise" style="--i:7"><div class="chip" style="background:#FFC21A"></div><p class="sw-h">Gold</p><p class="sw-t">Rewards and tiers</p></div>
+</div>
+<div class="folio"><p>Sitt · The Care Edit</p><p>Visual language</p></div>
+
+</section>
+<section id="close" class="dark close">
+<p class="eyebrow fade">9:00 AM · Abu Dhabi</p>
+<h1 class="h1 rise" style="--i:1">Maria makes<br>her <i>meeting.</i></h1>
+<p class="lede close-lede rise" style="--i:2">Her son is with Jamila. She can see the progress, message her sitter and rate the visit later. That is what Sitt is designed for: <b>peace of mind, on demand.</b></p>
+<div class="cl"><div class="iphone s320 rise" style="--i:3"><div class="bezel"><div class="screen" style="width:320px; height:696px"><img style="width:320px; height:700px" src="/sitt/img/f_arrived.png" alt="Sitter has arrived, service in progress"></div></div><div class="island"></div><div class="btn b1"></div><div class="btn b2"></div><div class="btn b3"></div><div class="btn b4"></div></div></div>
+<div class="folio"><p>Thank you</p><p>Sitt · Care, booked beautifully</p></div>
+
+</section>
+</div></div>
+<div id="nav"><button id="pv" aria-label="Previous slide">&#8249;</button><span id="ct"></span><button id="nx" aria-label="Next slide">&#8250;</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=0;
+const GAP=40;
+function fit(){const port=innerWidth<innerHeight;document.body.classList.toggle('scroll',port);
+ if(port){const k=innerWidth/1920;S.forEach((s,j)=>s.style.top=(j*(1080+GAP))+'px');st.style.height=(S.length*(1080+GAP)-GAP)+'px';st.style.transform='scale('+k+')';document.getElementById('wrap').style.height=(S.length*(1080+GAP)-GAP)*k+'px'}
+ else{S.forEach(s=>s.style.top='');st.style.height='';document.getElementById('wrap').style.height='';const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='scale('+k+') translate(-50%,-50%)'}}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('ct').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(document.body.classList.contains('scroll'))return;if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key))go(i+1);if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key))go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1)});
+document.getElementById('pv').onclick=()=>go(i-1);document.getElementById('nx').onclick=()=>go(i+1);
+let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{if(document.body.classList.contains('scroll'))return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)go(i+(dx<0?1:-1))});
+fit();go((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
