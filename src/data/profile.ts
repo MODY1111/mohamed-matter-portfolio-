@@ -7,9 +7,9 @@ export const profile = {
     ar: "مصمم منتجات",
   },
   introBio: {
-    en: "Product Designer with 5+ years turning complex products into clear experiences — across government, AI, fintech, SaaS, healthcare, mobility, and e-commerce, based in Abu Dhabi, UAE.",
-    de: "Produktdesigner mit über 5 Jahren Erfahrung darin, komplexe Produkte in klare Erlebnisse zu verwandeln – in den Bereichen Behörden, KI, Fintech, SaaS, Gesundheitswesen, Mobilität und E-Commerce, ansässig in Abu Dhabi, VAE.",
-    ar: "مصمم منتجات أمتلك خبرة تفوق 5 سنوات في تحويل المنتجات المعقدة إلى تجارب واضحة — في قطاعات الحكومة، الذكاء الاصطناعي، التقنية المالية، البرمجيات كخدمة، الرعاية الصحية، التنقل، والتجارة الإلكترونية، ومقيم في أبوظبي، الإمارات.",
+    en: "Product Designer with 5+ years turning complex products into clear experiences — across government, AI, fintech, SaaS, healthcare, mobility, and e-commerce, based in Abu Dhabi, UAE, and open to relocation to Germany.",
+    de: "Produktdesigner mit über 5 Jahren Erfahrung darin, komplexe Produkte in klare Erlebnisse zu verwandeln – in den Bereichen Behörden, KI, Fintech, SaaS, Gesundheitswesen, Mobilität und E-Commerce, ansässig in Abu Dhabi, VAE, und offen für einen Umzug nach Deutschland.",
+    ar: "مصمم منتجات أمتلك خبرة تفوق 5 سنوات في تحويل المنتجات المعقدة إلى تجارب واضحة — في قطاعات الحكومة، الذكاء الاصطناعي، التقنية المالية، البرمجيات كخدمة، الرعاية الصحية، التنقل، والتجارة الإلكترونية، ومقيم في أبوظبي، الإمارات، ومستعد للانتقال إلى ألمانيا.",
   },
   email: "mmatter19@gmail.com",
   phone: "+971 50 729 9123",
