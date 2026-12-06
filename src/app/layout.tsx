@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
     title: "Mohamed Matter — Product Designer",
     description:
-        "Mohamed Matter is a Product Designer in Abu Dhabi with 4+ years designing government, AI, fintech, SaaS, and healthcare products.",
+        "Mohamed Matter is a Product Designer in Abu Dhabi with 5+ years designing government, AI, fintech, SaaS, and healthcare products.",
     authors: [{ name: "Mohamed Matter" }],
     // Link previews when the site is shared on LinkedIn, WhatsApp, X, etc.
     // On Vercel, Next.js resolves relative URLs against the production domain.
