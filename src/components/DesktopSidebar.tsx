@@ -43,7 +43,7 @@ export function DesktopSidebar({ positionClass = "pst-v1" }: DesktopSidebarProps
         ))}
       </ul>
       <div className="nav-bottom">
-        <a href="#" className="tf-btn-icon go-top" onClick={goTop}>
+        <a href="#" className="tf-btn-icon go-top" onClick={goTop} aria-label="Back to top">
           <i className="icon icon-arrow-top" />
         </a>
       </div>
