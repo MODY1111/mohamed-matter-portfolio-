@@ -11,14 +11,14 @@ export const educationItems: TimelineItem[] = [
   {
     period: { en: "2016", de: "2016", ar: "2016" },
     role: {
-      en: "Bachelor's Degree, Delta Academy for Computer Science and Technology",
-      de: "Bachelorabschluss, Delta Academy for Computer Science and Technology",
-      ar: "بكالوريوس، أكاديمية دلتا لعلوم وتقنية الحاسوب",
+      en: "Bachelor's Degree in Management Information Systems, Delta Higher Institute",
+      de: "Bachelorabschluss in Wirtschaftsinformatik (Management Information Systems), Delta Higher Institute",
+      ar: "بكالوريوس نظم المعلومات الإدارية، معهد الدلتا العالي",
     },
     description: {
-      en: "Bachelor's degree in Computer Science and Technology, Cairo, Egypt.",
-      de: "Bachelorabschluss in Informatik und Technologie, Kairo, Ägypten.",
-      ar: "بكالوريوس في علوم وتقنية الحاسوب، القاهرة، مصر.",
+      en: "Bachelor's degree in Management Information Systems, Egypt.",
+      de: "Bachelorabschluss in Wirtschaftsinformatik (Management Information Systems), Ägypten.",
+      ar: "بكالوريوس في نظم المعلومات الإدارية، مصر.",
     },
     icon: { light: "/assets/images/item/edu-3.svg", dark: "/assets/images/item/edu-3_dark.svg", width: 120, height: 32 },
   },
