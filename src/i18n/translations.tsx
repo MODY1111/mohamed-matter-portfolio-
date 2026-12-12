@@ -7,7 +7,7 @@ export const translations = {
             downloadCv: "Download CV",
         },
         intro: {
-            duty: "Product Designer",
+            duty: "Design Engineer",
             headlineStart: "I turn complex ",
             headlineProducts: "products",
             headlineAmp: "into clear",
@@ -19,14 +19,14 @@ export const translations = {
             tag: "About",
             title: (
                 <>
-                    A designer who thinks beyond pixels
+                    A designer who builds in code
                 </>
             ),
             desc: (
                 <>
                     I started in software houses in Cairo and now design government and enterprise platforms in Abu Dhabi — products where one confusing screen costs real people real time. <br />
                     <br />
-                    As the only designer on my team, I own the work end to end: discovery with stakeholders, untangling messy workflows, building design systems, and staying with developers until it ships the way it was designed.
+                    As the only designer on my team, I own the work end to end: discovery with stakeholders, untangling messy workflows, building design systems, and writing the front end myself so it ships exactly the way it was designed.
                 </>
             ),
         },
@@ -98,7 +98,7 @@ export const translations = {
             downloadCv: "Lebenslauf herunterladen",
         },
         intro: {
-            duty: "Produktdesigner",
+            duty: "Design Engineer",
             headlineStart: "Ich verwandle komplexe ",
             headlineProducts: "Produkte",
             headlineAmp: "in klare",
@@ -110,14 +110,14 @@ export const translations = {
             tag: "Über mich",
             title: (
                 <>
-                    Ein Designer, der über Pixel hinausdenkt
+                    Ein Designer, der in Code gestaltet
                 </>
             ),
             desc: (
                 <>
                     Angefangen habe ich in Softwarehäusern in Kairo; heute gestalte ich Behörden- und Unternehmensplattformen in Abu Dhabi — Produkte, bei denen ein unklarer Screen echte Menschen echte Zeit kostet. <br />
                     <br />
-                    Als einziger Designer im Team verantworte ich die Arbeit von Anfang bis Ende: Discovery mit Stakeholdern, komplexe Abläufe entwirren, Design-Systeme aufbauen — und bei den Entwicklern bleiben, bis alles so live geht, wie es gestaltet wurde.
+                    Als einziger Designer im Team verantworte ich die Arbeit von Anfang bis Ende: Discovery mit Stakeholdern, komplexe Abläufe entwirren, Design-Systeme aufbauen — und das Frontend selbst umsetzen, damit alles genau so live geht, wie es gestaltet wurde.
                 </>
             ),
         },
@@ -189,7 +189,7 @@ export const translations = {
             downloadCv: "تحميل السيرة الذاتية",
         },
         intro: {
-            duty: "مصمم منتجات",
+            duty: "مهندس تصميم",
             headlineStart: "أُحوّل المنتجات ",
             headlineProducts: "المعقدة",
             headlineAmp: "إلى تجارب",
@@ -201,14 +201,14 @@ export const translations = {
             tag: "نبذة عني",
             title: (
                 <>
-                    مصمم يفكر ما وراء البكسل
+                    مصمم يبني تصميمه بالكود
                 </>
             ),
             desc: (
                 <>
                     بدأت في شركات برمجيات في القاهرة، واليوم أصمم منصات حكومية ومؤسسية في أبوظبي — منتجات تكلّف فيها شاشة واحدة غير واضحة أناسًا حقيقيين وقتًا حقيقيًا. <br />
                     <br />
-                    بصفتي المصمم الوحيد في فريقي، أتولى العمل من البداية للنهاية: الاكتشاف مع أصحاب المصلحة، وتبسيط مسارات العمل المعقدة، وبناء أنظمة التصميم، والبقاء مع المطورين حتى يُطلق المنتج كما صُمم.
+                    بصفتي المصمم الوحيد في فريقي، أتولى العمل من البداية للنهاية: الاكتشاف مع أصحاب المصلحة، وتبسيط مسارات العمل المعقدة، وبناء أنظمة التصميم، وكتابة الواجهة الأمامية بنفسي حتى يُطلق المنتج تمامًا كما صُمم.
                 </>
             ),
         },
