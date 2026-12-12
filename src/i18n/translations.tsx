@@ -24,13 +24,15 @@ export const translations = {
             ),
             desc: (
                 <>
-                    Product Designer with 5+ years of experience across government, AI, fintech, SaaS,
-                    <br className="d-none d-lg-block" /> healthcare, mobility, and e-commerce products. <br />
+                    I started in software houses in Cairo and now design government and enterprise platforms in Abu Dhabi — products where one confusing screen costs real people real time. <br />
                     <br />
-                    The only designer on my team, owning each project from client discovery through <br className="d-none d-lg-block" />
-                    developer handoff — UX research, workflows, design systems, and well-documented handoff.
+                    As the only designer on my team, I own the work end to end: discovery with stakeholders, untangling messy workflows, building design systems, and staying with developers until it ships the way it was designed.
                 </>
             ),
+        },
+        aboutLanguages: {
+            label: "Languages",
+            items: ["Arabic — Native", "English — Professional", "German — Learning (A1)"],
         },
         experience: { tag: "Experience" },
         education: { tag: "Education" },
@@ -49,7 +51,7 @@ export const translations = {
             tag: "Tools",
             title: (
                 <>
-                    The tools and skills behind{" "} every product I design
+                    The tools and skills behind every product I design
                 </>
             ),
         },
@@ -111,13 +113,15 @@ export const translations = {
             ),
             desc: (
                 <>
-                    Produktdesigner mit über 5 Jahren Erfahrung in den Bereichen Behörden, KI, Fintech, SaaS,
-                    <br className="d-none d-lg-block" /> Gesundheitswesen, Mobilität und E-Commerce. <br />
+                    Angefangen habe ich in Softwarehäusern in Kairo; heute gestalte ich Behörden- und Unternehmensplattformen in Abu Dhabi — Produkte, bei denen ein unklarer Screen echte Menschen echte Zeit kostet. <br />
                     <br />
-                    Als einziger Designer im Team verantworte ich jedes Projekt – von der Kundenanalyse <br className="d-none d-lg-block" />
-                    bis zur Übergabe an Entwickler: UX-Recherche, Workflows, Design-Systeme und saubere Dokumentation.
+                    Als einziger Designer im Team verantworte ich die Arbeit von Anfang bis Ende: Discovery mit Stakeholdern, komplexe Abläufe entwirren, Design-Systeme aufbauen — und bei den Entwicklern bleiben, bis alles so live geht, wie es gestaltet wurde.
                 </>
             ),
+        },
+        aboutLanguages: {
+            label: "Sprachen",
+            items: ["Arabisch — Muttersprache", "Englisch — fließend (beruflich)", "Deutsch — lerne ich (A1)"],
         },
         experience: { tag: "Erfahrung" },
         education: { tag: "Ausbildung" },
@@ -198,13 +202,15 @@ export const translations = {
             ),
             desc: (
                 <>
-                    مصمم منتجات أمتلك خبرة تفوق 5 سنوات في قطاعات الحكومة، الذكاء الاصطناعي، التقنية المالية، البرمجيات كخدمة،
-                    <br className="d-none d-lg-block" /> الرعاية الصحية، التنقل، والتجارة الإلكترونية. <br />
+                    بدأت في شركات برمجيات في القاهرة، واليوم أصمم منصات حكومية ومؤسسية في أبوظبي — منتجات تكلّف فيها شاشة واحدة غير واضحة أناسًا حقيقيين وقتًا حقيقيًا. <br />
                     <br />
-                    المصمم الوحيد في فريقي، مسؤول عن كل مشروع من اكتشاف العميل وحتى التسليم للمطورين — <br className="d-none d-lg-block" />
-                    أبحاث تجربة المستخدم، مسارات العمل، أنظمة التصميم، وتسليم موثق بعناية.
+                    بصفتي المصمم الوحيد في فريقي، أتولى العمل من البداية للنهاية: الاكتشاف مع أصحاب المصلحة، وتبسيط مسارات العمل المعقدة، وبناء أنظمة التصميم، والبقاء مع المطورين حتى يُطلق المنتج كما صُمم.
                 </>
             ),
+        },
+        aboutLanguages: {
+            label: "اللغات",
+            items: ["العربية — اللغة الأم", "الإنجليزية — مستوى مهني", "الألمانية — أتعلمها (A1)"],
         },
         experience: { tag: "الخبرة" },
         education: { tag: "التعليم" },
