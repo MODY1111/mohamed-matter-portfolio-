@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/assets/images/logo/favicon.svg">
 <title>Sitt — Care, Booked Beautifully</title><meta name="description" content="A UX case study of Sitt, on-demand babysitters, caregivers and nurses for families in the UAE.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
 <style>
@@ -14,6 +14,12 @@ body.scroll #wrap{position:relative;overflow:hidden}
 body.scroll #stage{left:0;top:0}
 body.scroll #nav{display:none}
 #nav button{border:0;background:#121417;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px}
+#back{position:fixed;top:16px;left:16px;z-index:20;font:500 14px 'DM Sans',sans-serif;color:#fff;background:rgba(18,20,23,.86);backdrop-filter:blur(8px);padding:9px 16px;border-radius:999px;text-decoration:none;transition:background .2s}
+#back:hover{background:#121417}
+#tip{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;font:500 13px/1.4 'DM Sans',sans-serif;color:#fff;background:rgba(18,20,23,.92);padding:12px 44px 12px 14px;border-radius:14px}
+#tip button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#fff;font-size:20px;width:32px;height:32px;cursor:pointer}
+body.scroll #tip{display:block}
+body.scroll #tip.hide{display:none}
 </style>
 <style>:root {
   --ink: #121417;
@@ -480,6 +486,8 @@ section.hero { padding: 96px 128px 0; }
 
 </section>
 </div></div>
+<a id="back" href="/">&#8592; Portfolio</a>
+<div id="tip">Turn your phone sideways for a bigger view, or pinch to zoom. Best viewed on a computer.<button aria-label="Close tip" onclick="this.parentNode.classList.add('hide')">&times;</button></div>
 <div id="nav"><button id="pv" aria-label="Previous slide">&#8249;</button><span id="ct"></span><button id="nx" aria-label="Next slide">&#8250;</button></div>
 <script>
 const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage');let i=0;
