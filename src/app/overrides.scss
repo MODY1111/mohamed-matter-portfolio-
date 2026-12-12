@@ -144,3 +144,37 @@ body {
   flex-wrap: wrap;
   gap: 12px;
 }
+
+/* About: languages row */
+.section-about .about-languages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 28px;
+}
+.section-about .about-languages ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.section-about .about-languages li {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+}
+.section-about .about-languages_label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Floating side menu sat on top of the end of text lines between 1200px and
+   1599px (content column reaches under it). Keep text clear of it. */
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .wrap-container {
+    padding-right: 44px;
+  }
+}
