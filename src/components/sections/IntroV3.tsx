@@ -9,7 +9,7 @@ export function IntroV3() {
         </div>
         <div className="author-info letter-space--05">
           <p className="info_name text-black">Mohamed Matter</p>
-          <p className="info_duty text-black-50 text-body-3">UI/UX Designer</p>
+          <p className="info_duty text-black-50 text-body-3">Design Engineer</p>
         </div>
       </div>
 
