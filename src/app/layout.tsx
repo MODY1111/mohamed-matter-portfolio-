@@ -13,24 +13,24 @@ const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 export const metadata: Metadata = {
     ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
-    title: "Mohamed Matter — Product Designer",
+    title: "Mohamed Matter — Design Engineer",
     description:
-        "Mohamed Matter is a Product Designer in Abu Dhabi with 5+ years designing government, AI, fintech, SaaS, and healthcare products.",
+        "Mohamed Matter is a Design Engineer in Abu Dhabi with 5+ years designing and building government, AI, fintech, SaaS, and healthcare products in code.",
     authors: [{ name: "Mohamed Matter" }],
     // Link previews when the site is shared on LinkedIn, WhatsApp, X, etc.
     // On Vercel, Next.js resolves relative URLs against the production domain.
     openGraph: {
         type: "website",
-        title: "Mohamed Matter — Product Designer",
+        title: "Mohamed Matter — Design Engineer",
         description:
-            "Product Designer in Abu Dhabi turning complex products into clear experiences across government, AI, fintech, SaaS, and healthcare.",
+            "Design Engineer in Abu Dhabi turning complex products into clear experiences across government, AI, fintech, SaaS, and healthcare.",
         siteName: "Mohamed Matter",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Mohamed Matter — Product Designer",
+        title: "Mohamed Matter — Design Engineer",
         description:
-            "Product Designer in Abu Dhabi turning complex products into clear experiences.",
+            "Design Engineer in Abu Dhabi turning complex products into clear experiences.",
     },
     // The site ships its own EN/DE/AR; browser auto-translate rewrites DOM
     // nodes React owns and crashes reconciliation (removeChild NotFoundError).
