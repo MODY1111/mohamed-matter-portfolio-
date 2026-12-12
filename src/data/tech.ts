@@ -30,33 +30,11 @@ export const techStack: TechItem[] = [
     category: "design",
   },
   {
-    name: "Adobe Photoshop",
-    duty: {
-      en: "Raster graphics editor",
-      de: "Bildbearbeitungsprogramm",
-      ar: "برنامج تحرير الصور",
-    },
-    image: { light: "/assets/images/section/tech-3.svg", width: 29, height: 28 },
-    progress: 75,
-    category: "design",
-  },
-  {
-    name: "Visual Studio Code",
-    duty: {
-      en: "Code editor for prototype builds & handoff",
-      de: "Code-Editor für Prototyp-Builds & Übergabe",
-      ar: "محرر أكواد لبناء النماذج الأولية والتسليم",
-    },
-    image: { light: "/assets/images/section/tech-4.svg", width: 28, height: 28 },
-    progress: 70,
-    category: "collaboration",
-  },
-  {
     name: "ChatGPT",
     duty: {
-      en: "AI research & content assistant",
-      de: "KI-Recherche- und Content-Assistent",
-      ar: "مساعد ذكاء اصطناعي للبحث والمحتوى",
+      en: "Research synthesis, UX writing & competitor scans",
+      de: "Research-Synthese, UX-Writing & Wettbewerbsanalysen",
+      ar: "تلخيص الأبحاث، كتابة تجربة المستخدم، وتحليل المنافسين",
     },
     image: { light: "/assets/images/section/tech-5.svg", width: 28, height: 28 },
     progress: 85,
@@ -65,9 +43,9 @@ export const techStack: TechItem[] = [
   {
     name: "Claude Code",
     duty: {
-      en: "AI pair-programming for prototypes & sites",
-      de: "KI-Pair-Programming für Prototypen & Websites",
-      ar: "برمجة ثنائية بالذكاء الاصطناعي للنماذج والمواقع",
+      en: "Coded prototypes & production sites, like this one",
+      de: "Code-Prototypen & Live-Websites, wie diese hier",
+      ar: "نماذج أولية برمجية ومواقع حقيقية، مثل هذا الموقع",
     },
     image: { light: "/assets/images/section/tech-6.svg", width: 28, height: 28 },
     progress: 80,
