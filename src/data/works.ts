@@ -13,9 +13,9 @@ export type Work = {
 };
 
 const uiuxRole: LocalizedText = {
-  en: "Product Designer",
-  de: "Produktdesigner",
-  ar: "مصمم منتجات",
+  en: "Product Design",
+  de: "Produktdesign",
+  ar: "تصميم المنتج",
 };
 
 export const works: Work[] = [
