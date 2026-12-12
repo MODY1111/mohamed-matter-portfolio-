@@ -19,6 +19,14 @@ export function About() {
       <p key={`desc-${lang}`} className="s-desc text-black-56 scrolling-effect effectTop">
         {t.about.desc}
       </p>
+      <div className="about-languages effectFade fadeUp no-div">
+        <span className="about-languages_label text-caption fw-medium text-black-56">{t.aboutLanguages.label}</span>
+        <ul>
+          {t.aboutLanguages.items.map((item) => (
+            <li key={item} className="text-body-3 text-black-72">{item}</li>
+          ))}
+        </ul>
+      </div>
       <ul className="award-list">
         {awards.map((a) => (
           <li className="award-item" key={a.name + a.year}>
