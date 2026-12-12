@@ -56,7 +56,7 @@ export function useIsakAnimations() {
             document
                 .querySelectorAll<HTMLElement>(".text-rotate .text")
                 .forEach((circularText) => {
-                    const text = "product designer • abu dhabi • since 2020 • ";
+                    const text = "design engineer • abu dhabi • since 2020 • ";
                     const chars = text.split("");
                     const degree = 360 / chars.length;
                     circularText.innerHTML = "";
@@ -542,7 +542,7 @@ export function useIsakAnimations() {
         document
             .querySelectorAll<HTMLElement>(".text-rotate .text")
             .forEach((circularText) => {
-                const text = "product designer • abu dhabi • since 2020 • ";
+                const text = "design engineer • abu dhabi • since 2020 • ";
                 const chars = text.split("");
                 const degree = 360 / chars.length;
                 circularText.innerHTML = "";
