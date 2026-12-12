@@ -5,47 +5,67 @@ import { profile } from "@/data/profile";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { translations } from "@/i18n/translations";
 
-type Status = "idle" | "sending" | "success" | "error";
+type Status = "idle" | "sending" | "success" | "error" | "invalid";
 
 const linkedin = profile.socials.find((s) => s.label === "LinkedIn");
 
 export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
+  const [copied, setCopied] = useState(false);
   const { lang } = useLanguage();
   const t = translations[lang];
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+    const val = (n: string) =>
+      ((form.elements.namedItem(n) as HTMLInputElement | null)?.value ?? "").trim();
+    const name = val("name");
+    const email = val("email");
+    const message = val("message");
 
-    if (!accessKey) {
-      // No key configured yet — fall back to opening the user's email client
-      // with the message pre-filled, so the form is never a dead end.
-      const name = (form.elements.namedItem("name") as HTMLInputElement)?.value ?? "";
-      const email = (form.elements.namedItem("email") as HTMLInputElement)?.value ?? "";
-      const message = (form.elements.namedItem("message") as HTMLInputElement)?.value ?? "";
-      window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
-        t.contact.subject(name)
-      )}&body=${encodeURIComponent(`${message}\n\nFrom: ${name} (${email})`)}`;
+    if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
+      setStatus("invalid");
       return;
     }
 
     setStatus("sending");
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          access_key: accessKey,
-          name: form.elements.namedItem("name") && (form.elements.namedItem("name") as HTMLInputElement).value,
-          email: form.elements.namedItem("email") && (form.elements.namedItem("email") as HTMLInputElement).value,
-          message: form.elements.namedItem("message") && (form.elements.namedItem("message") as HTMLInputElement).value,
-          subject: "New enquiry from portfolio site",
-        }),
-      });
-      const data = await res.json();
-      if (data.success) {
+      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+      let ok = false;
+      if (accessKey) {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: accessKey,
+            name,
+            email,
+            message,
+            subject: t.contact.subject(name),
+          }),
+        });
+        const data = await res.json();
+        ok = data.success === true;
+      } else {
+        // No key needed: FormSubmit forwards the message to profile.email.
+        const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name,
+            email,
+            message,
+            _subject: t.contact.subject(name),
+            _replyto: email,
+            _template: "table",
+            _captcha: "false",
+          }),
+        });
+        const data = await res.json();
+        ok = data.success === true || data.success === "true";
+      }
+      if (ok) {
         setStatus("success");
         form.reset();
       } else {
@@ -54,6 +74,16 @@ export function Contact() {
     } catch {
       setStatus("error");
     }
+  };
+
+  const copyEmail = () => {
+    navigator.clipboard?.writeText(profile.email).then(
+      () => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      },
+      () => {},
+    );
   };
 
   return (
@@ -73,7 +103,13 @@ export function Contact() {
         )}
         {status === "error" && (
           <div className="flat-alert msg-error" style={{ marginBottom: 16 }}>
-            {t.contact.error}
+            {t.contact.error}{" "}
+            <a href={`mailto:${profile.email}`} className="link">{profile.email}</a>
+          </div>
+        )}
+        {status === "invalid" && (
+          <div className="flat-alert msg-error" style={{ marginBottom: 16 }}>
+            {t.contact.invalid}
           </div>
         )}
         <div className="form-content effectFade fadeUp no-div">
@@ -93,8 +129,13 @@ export function Contact() {
               <span className="text-body-3">{status === "sending" ? t.contact.sending : t.contact.send}</span>
             </button>
           </div>
-          <a href={`mailto:${profile.email}`} className="text-body-1 link letter-space--2 text-black-72">
-            {profile.email}
+          <a
+            href={`mailto:${profile.email}`}
+            onClick={copyEmail}
+            title={profile.email}
+            className="text-body-1 link letter-space--2 text-black-72"
+          >
+            {copied ? t.contact.copied : profile.email}
           </a>
         </div>
       </form>
