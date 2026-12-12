@@ -17,7 +17,13 @@ export function Work() {
     const renderCard = (w: (typeof works)[number], i: number) => (
         <div className="sticky-item" key={w.title}>
                         <div className="wg-work effectFade fadeUp mobile-reveal no-div">
-                            <div className="work-image">
+                            <a
+                                className="work-image"
+                                href={w.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`${t.work.viewCase}: ${w.title}`}
+                            >
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <Image
                                     width={700}
@@ -25,7 +31,7 @@ export function Work() {
                                     src={w.image}
                                     alt={w.title}
                                 />
-                            </div>
+                            </a>
                             <div className="wrap">
                                 <div className="work-content">
                                     <div className="w-image">
