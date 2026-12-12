@@ -344,6 +344,7 @@ export function useIsakAnimations() {
             });
             triggers.push(sidebarTrigger);
 
+            const workTriggers: { t: ScrollTrigger; wrap: Element }[] = [];
             works.forEach((work) => {
                 const wrap = work.querySelector(".wrap");
                 if (!wrap) return;
@@ -374,14 +375,27 @@ export function useIsakAnimations() {
                     invalidateOnRefresh: true,
                 });
                 triggers.push(t);
+                workTriggers.push({ t, wrap });
             });
+
+            // After a menu jump the callbacks above were skipped, so sync
+            // the panel to wherever the page actually landed.
+            const syncWorkPanel = () => {
+                document
+                    .querySelectorAll(".sticky-item .wrap")
+                    .forEach((el) => el.classList.remove("active"));
+                const current = workTriggers.find((w) => w.t.isActive);
+                if (current) current.wrap.classList.add("active");
+                sidebar.classList.toggle("active", sidebarTrigger.isActive);
+            };
 
             const onAnchorClick = () => {
                 isClickScrolling = true;
                 if (clickScrollTimer) clearTimeout(clickScrollTimer);
                 clickScrollTimer = setTimeout(() => {
                     isClickScrolling = false;
-                }, 800);
+                    syncWorkPanel();
+                }, 1200);
             };
             const anchors =
                 document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]');
