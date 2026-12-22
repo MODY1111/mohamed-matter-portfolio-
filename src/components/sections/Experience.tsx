@@ -24,6 +24,13 @@ export function Experience() {
             <div className="timeline-content">
               <p className="timeline-role fw-medium text-black-72">{item.role[lang]}</p>
               <p className="timeline-desc text-body-3 text-black-56">{item.description[lang]}</p>
+              {item.highlights && (
+                <ul className="timeline-highlights text-body-3 text-black-56">
+                  {item.highlights[lang].map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
         ))}

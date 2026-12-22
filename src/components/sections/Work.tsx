@@ -1,6 +1,7 @@
 "use client";
 
 import { works } from "@/data/works";
+import { awards } from "@/data/awards";
 import { profile } from "@/data/profile";
 import Image from "next/image";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -9,44 +10,44 @@ import { translations } from "@/i18n/translations";
 export function Work() {
     const { lang } = useLanguage();
     const t = translations[lang];
-    return (
-        <div id="work" className="section-work flat-spacing">
-            <div className="sect-tag-row">
-                <span className="sect-tag text-caption fw-medium">
-                    <i className="icon icon-high-light" />
-                    {t.work.tag}
-                </span>
-                <a
-                    href={profile.behance}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-body-3 link text-black-72"
-                >
-                    {t.work.seeAll}
-                </a>
-            </div>
-            <div className="work-list element-sticky">
-                {works.map((w, i) => (
-                    <div className="sticky-item" key={w.title}>
+    const featuredWorks = works.filter((w) => w.featured);
+    const moreWorks = works.filter((w) => !w.featured);
+    const platformHighlight = awards.find((a) => a.highlight);
+
+    const renderCard = (w: (typeof works)[number], i: number) => {
+        // Internal case studies (e.g. /sitt) open in the same tab; external
+        // project pages (Behance, live sites) open in a new one.
+        const isInternal = w.link.startsWith("/");
+        const linkProps = isInternal
+            ? {}
+            : { target: "_blank", rel: "noopener noreferrer" };
+        const cta = isInternal ? t.work.viewCase : t.work.viewProject;
+        return (
+        <div className="sticky-item" key={w.title}>
                         <div className="wg-work effectFade fadeUp mobile-reveal no-div">
-                            <div className="work-image">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <a
+                                className="work-image"
+                                href={w.link}
+                                {...linkProps}
+                                aria-label={`${cta}: ${w.title}`}
+                            >
                                 <Image
                                     width={700}
                                     height={427}
                                     src={w.image}
-                                    alt={w.title}
+                                    alt={`${w.title} — ${w.tags.join(", ")}`}
+                                    sizes="(max-width: 991px) 100vw, 700px"
                                 />
-                            </div>
+                            </a>
                             <div className="wrap">
                                 <div className="work-content">
                                     <div className="w-image">
-                                        {/* eslint-disable-next-line @next/next/no-img-element */}
                                         <Image
                                             width={468}
                                             height={856}
                                             src={w.image}
-                                            alt={w.title}
+                                            alt=""
+                                            sizes="(max-width: 991px) 100vw, 468px"
                                         />
                                     </div>
                                     <div className="content">
@@ -58,7 +59,7 @@ export function Work() {
                                                     width={65}
                                                     height={32}
                                                     src={w.logo}
-                                                    alt="logo"
+                                                    alt=""
                                                 />
                                             </div>
                                             <h4 className="w-title letter-space--2 text-white-72">
@@ -103,15 +104,15 @@ export function Work() {
                                             <div className="group-action">
                                                 <a
                                                     href={w.link}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
+                                                    {...linkProps}
                                                     className="tf-btn-action style-white"
+                                                    aria-label={`${cta}: ${w.title}`}
                                                 >
-                                                    <span className="ic-wrap">
+                                                    <span className="ic-wrap" aria-hidden="true">
                                                         <i className="icon icon-arrow-right-top" />
                                                     </span>
                                                     <span className="text text-body-3 letter-space--05 fw-medium">
-                                                        {t.work.viewCase}
+                                                        {cta}
                                                     </span>
                                                     <span className="ic-wrap">
                                                         <i className="icon icon-arrow-right-top" />
@@ -136,7 +137,66 @@ export function Work() {
                             </div>
                         </div>
                     </div>
-                ))}
+        );
+    };
+
+    return (
+        <div id="work" className="section-work flat-spacing">
+            <div className="sect-tag-row">
+                <span className="sect-tag text-caption fw-medium">
+                    <i className="icon icon-high-light" />
+                    {t.work.featured}
+                </span>
+                <a
+                    href={profile.behance}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-body-3 link text-black-72"
+                >
+                    {t.work.seeAll}
+                </a>
+            </div>
+            <div className="work-list element-sticky">
+                {featuredWorks.map((w, i) => renderCard(w, i))}
+            </div>
+
+            {platformHighlight && (
+                <div className="platform-highlight">
+                    <div className="sect-tag text-caption fw-medium">
+                        <i className="icon icon-stack" />
+                        {t.work.highlight}
+                    </div>
+                    <ul className="award-list">
+                        <li className="award-item">
+                            <div className="left">
+                                <h6 className="award_name letter-space--2 text-black-72">
+                                    {platformHighlight.name}
+                                </h6>
+                                <p className="award_desc text-black-56">
+                                    {platformHighlight.publisher[lang]}
+                                </p>
+                                <p className="award_desc text-black-56">
+                                    {platformHighlight.highlight?.[lang]}
+                                </p>
+                            </div>
+                            <h6 className="award_year text-black-72">
+                                {platformHighlight.year}
+                            </h6>
+                        </li>
+                    </ul>
+                </div>
+            )}
+
+            <div className="sect-tag-row">
+                <span className="sect-tag text-caption fw-medium">
+                    <i className="icon icon-high-light" />
+                    {t.work.more}
+                </span>
+            </div>
+            <div className="work-list element-sticky">
+                {moreWorks.map((w, i) =>
+                    renderCard(w, featuredWorks.length + i),
+                )}
             </div>
         </div>
     );

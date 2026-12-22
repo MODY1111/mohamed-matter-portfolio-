@@ -9,15 +9,32 @@ export type Work = {
   image: string;
   logo: string;
   link: string;
+  featured?: boolean;
 };
 
 const uiuxRole: LocalizedText = {
-  en: "UI/UX Designer",
-  de: "UI/UX-Designer",
-  ar: "مصمم UI/UX",
+  en: "Product Design",
+  de: "Produktdesign",
+  ar: "تصميم المنتج",
 };
 
 export const works: Work[] = [
+  {
+    title: "Sitt",
+    description: {
+      en: "A UX story for on-demand babysitters, caregivers and nurses in the UAE — following one parent's 78-minute morning from panic to peace of mind",
+      de: "Eine UX-Geschichte für Babysitter, Betreuungskräfte und Pflegekräfte auf Abruf in den VAE — ein 78-minütiger Morgen einer Mutter, von Panik zu Gelassenheit",
+      ar: "قصة تجربة مستخدم لتطبيق جليسات أطفال ومقدمي رعاية وممرضات عند الطلب في الإمارات — نتابع صباح أم في ٧٨ دقيقة من القلق إلى راحة البال",
+    },
+    year: "2026",
+    role: uiuxRole,
+    // Confirmed: client project delivered through MVP (not self-initiated).
+    tags: ["Client Project · MVP", "Care Marketplace", "Mobile App", "UX Case Study"],
+    image: "/assets/images/section/work-sitt.jpg",
+    logo: "/assets/images/logo/logo-mvp-dark.svg",
+    link: "/sitt",
+    featured: true,
+  },
   {
     title: "Velora",
     description: {
@@ -31,6 +48,7 @@ export const works: Work[] = [
     image: "/assets/images/section/work-1.png",
     logo: "/assets/images/logo/logo-mvp-dark.svg",
     link: "https://www.behance.net/gallery/247864931/Velora-Smart-Investing-Simplified",
+    featured: true,
   },
   {
     title: "Epic Club Manager",
@@ -45,6 +63,7 @@ export const works: Work[] = [
     image: "/assets/images/section/work-2.png",
     logo: "/assets/images/logo/logo-mvp-dark.svg",
     link: "https://www.behance.net/gallery/253235969/Epic-Club-Manager-Sports-Club-SaaS-Dashboard",
+    featured: true,
   },
   {
     title: "Qoot App",

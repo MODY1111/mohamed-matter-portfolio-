@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local file backups are kept on disk, not part of the app.
+    "**/backups/**",
   ]),
 ]);
 

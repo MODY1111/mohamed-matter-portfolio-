@@ -1,0 +1,272 @@
+/* Project-level fixes layered on top of the Isak template styles. */
+
+/* ---------- Language switch ---------- */
+/* Dark mode inverts --white-* to black tones, which made the inactive
+   labels invisible — use literal colors instead. */
+.dark-mode .tf-lang-switch {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.dark-mode .tf-lang-switch button {
+  color: rgba(255, 255, 255, 0.5);
+}
+.dark-mode .tf-lang-switch button:hover,
+.dark-mode .tf-lang-switch button.active {
+  color: #fff;
+}
+.dark-mode .tf-lang-switch_divider {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+.tf-lang-switch button {
+  transition: color 0.2s ease;
+}
+.tf-lang-switch button:hover {
+  color: var(--black);
+}
+
+/* Below lg the header shows logo + clock and the burger sits top-right.
+   Park the switch beside the burger and reserve room for it in the header
+   so it never overlaps the date/clock. */
+@media (max-width: 991px) {
+  .tf-lang-switch {
+    top: 31px;
+    right: 68px;
+  }
+  .tf-header-wrap .left {
+    padding-right: 184px;
+  }
+  .tf-header-wrap .time-local .date {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .tf-lang-switch {
+    top: 31px;
+    right: 68px;
+  }
+}
+
+/* ---------- Sidebar hero card ---------- */
+/* Scrim under the intro copy so it stays readable over the photo. */
+.sidebar-user .user-image .image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 38%,
+    rgba(0, 0, 0, 0.55) 62%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+}
+.sidebar-user .user-info {
+  z-index: 2;
+}
+.sidebar-user .user-info .introduce {
+  color: rgba(255, 255, 255, 0.78);
+}
+.sidebar-user .user-info .avaiable-dot {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Intro author avatar ---------- */
+.section-intro .intro-author .author-image {
+  background-color: transparent;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.section-intro .intro-author .author-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Circular badge text ---------- */
+/* Each glyph is its own span; center it on the rotation axis so narrow
+   letters (I, 1) don't drift and the ring reads evenly. */
+.text-rotate .text span {
+  width: 1em;
+  margin-left: -0.5em;
+  text-align: center;
+  transform-origin: 50% 83px;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.wg-curve-text.style-2 .text span {
+  transform-origin: 50% 78px;
+}
+
+/* ---------- Tech stack ---------- */
+/* Percentage skill bars don't say much about a senior designer; keep the
+   tool list, drop the scores. */
+.section-tech-stack .tech-progress {
+  display: none;
+}
+
+/* ---------- Horizontal overflow ---------- */
+/* The spinning badge's rotated box pokes past the viewport edge on small
+   screens (visible as sideways scroll in RTL). Clip without creating a
+   scroll container so sticky elements keep working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* ---------- Section titles ---------- */
+/* Titles wrap naturally (no hard <br>s — SplitText treats even hidden ones
+   as forced breaks); balance the lines so none ends on a lone word. */
+.s-title {
+  text-wrap: balance;
+  max-width: 22em;
+}
+
+/* Contact: relocation note + LinkedIn / CV links */
+.section-contact .contact-extra {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.section-contact .contact-extra .relocation {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.section-contact .contact-extra .relocation .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+.section-contact .contact-extra .contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* About: languages row */
+.section-about .about-languages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 28px;
+}
+.section-about .about-languages ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.section-about .about-languages li {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+}
+.section-about .about-languages_label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Floating side menu sat on top of the end of text lines between 1200px and
+   1599px (content column reaches under it). Keep text clear of it. */
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .wrap-container {
+    padding-right: 44px;
+  }
+}
+
+/* Project image opens the case study */
+.wg-work a.work-image {
+    display: block;
+    cursor: pointer;
+    img { transition: transform 0.4s ease; }
+    &:hover img { transform: scale(1.02); }
+}
+
+/* Footer name: one aligned line (wraps cleanly on small screens) */
+.tf-footer {
+    .foot-inner {
+        align-items: center;
+        margin-bottom: 32px;
+    }
+    .footer-name-mark {
+        flex-direction: row;
+        flex-wrap: wrap;
+        column-gap: 0.22em;
+        row-gap: 0.04em;
+        line-height: 1;
+        font-size: clamp(40px, 5.2vw, 76px);
+
+        &_outline {
+            margin-left: 0;
+        }
+    }
+}
+[dir="rtl"] .tf-footer .footer-name-mark { direction: ltr; justify-content: flex-end; }
+
+/* ===================== Portfolio audit additions (2026-12) ===================== */
+
+/* Keyboard focus: visible ring for keyboard users only (mouse clicks unaffected). */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Experience: impact bullets under each role */
+.timeline-highlights {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: disc;
+  li {
+    display: list-item;
+    list-style: disc;
+  }
+  li::marker { color: var(--primary); }
+}
+[dir="rtl"] .timeline-highlights {
+  padding-left: 0;
+  padding-right: 18px;
+}
+
+/* Skills: short context line under a category label */
+.tool-category_note {
+  margin: -4px 0 14px;
+  max-width: 36em;
+}
+.tech-list + .tool-skill-list {
+  margin-top: 24px;
+}
+
+/* Trust section: organisation + what the work was */
+.org-tag-list .org-tag {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.org-tag_context {
+  line-height: 1.35;
+}
+.org-note {
+  margin: 20px 0 0;
+  max-width: 40em;
+}
+
+/* Footer: professional links */
+.tf-footer .foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-bottom: 24px;
+}

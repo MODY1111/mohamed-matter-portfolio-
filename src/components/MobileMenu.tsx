@@ -17,7 +17,20 @@ export function MobileMenu() {
   return (
     <>
       <div className="action-open-mobile d-lg-none">
-        <div className="tf-btn-icon style-2" onClick={toggle}>
+        <div
+          className="tf-btn-icon style-2"
+          onClick={toggle}
+          role="button"
+          tabIndex={0}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggle();
+            }
+          }}
+        >
           <div className={`btn-mobile-menu${open ? " close" : ""}`}>
             <span />
           </div>
@@ -27,7 +40,14 @@ export function MobileMenu() {
             {navItems.map((item, i) => (
               <div key={item.href + i}>
                 <li className="nav-item">
-                  <a href={item.href} className="item-link scroll-link" onClick={() => setOpen(false)}>
+                  <a
+                    href={item.href}
+                    className="item-link scroll-link"
+                    onClick={() => {
+                      setOpen(false);
+                      document.body.classList.remove("overflow-hidden");
+                    }}
+                  >
                     <i className={`icon ${item.icon}`} />
                     <p className="tool-tip text-caption">{item.label[lang]}</p>
                   </a>

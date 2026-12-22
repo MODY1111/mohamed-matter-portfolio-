@@ -2,6 +2,7 @@
 
 import { useLanguage } from "@/i18n/LanguageContext";
 import { translations } from "@/i18n/translations";
+import { works } from "@/data/works";
 
 export function Intro() {
     const { lang } = useLanguage();
@@ -15,8 +16,8 @@ export function Intro() {
                         loading="lazy"
                         width={48}
                         height={48}
-                        src="/assets/images/avatar/avatar-boy.png"
-                        alt="avatar"
+                        src="/assets/images/avatar/avatar-face.webp"
+                        alt="Mohamed Matter"
                     />
                 </div>
                 <div className="author-info letter-space--05">
@@ -30,7 +31,8 @@ export function Intro() {
             <h1 className="intro-title letter-space--2 ">
                 {t.intro.headlineStart}
                 <span className="is-bg">{t.intro.headlineProducts}</span>{" "}
-                <br className="d-none d-sm-block" />
+                {/* Two sentences: always break between them. */}
+                <br />
                 <span className="type-2 is-bg">{t.intro.headlineAmp}</span>
                 {t.intro.headlineEnd}
             </h1>
@@ -97,8 +99,8 @@ export function Intro() {
             <div className="box-counter effectFade fadeUp no-div">
                 <div className="wg-counter">
                     <p className="counter h1 d-flex font-2 letter-space--2">
-                        <span className="number" data-speed="1000" data-to="4">
-                            0
+                        <span className="number" data-speed="1000" data-to="5">
+                            5
                         </span>
                         +
                     </p>
@@ -108,10 +110,9 @@ export function Intro() {
                 </div>
                 <div className="wg-counter">
                     <p className="counter h1 d-flex font-2 letter-space--2">
-                        <span className="number" data-speed="1000" data-to="40">
-                            0
+                        <span className="number" data-speed="1000" data-to={works.length}>
+                            {works.length}
                         </span>
-                        +
                     </p>
                     <p className="text text-black-56 text-body-3">
                         {t.intro.projects}

@@ -2,6 +2,7 @@
 
 import { ReactLenis, useLenis } from "lenis/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 type SmoothScrollProps = {
     children: React.ReactNode;
@@ -19,13 +20,15 @@ function LenisScrollTriggerSync() {
 }
 
 export default function SmoothScroll({ children }: SmoothScrollProps) {
+    // Respect the OS "reduce motion" setting: native, instant scrolling.
+    const reduceMotion = usePrefersReducedMotion();
     return (
         <ReactLenis
             root
             options={{
                 lerp: 0.08,
-                duration: 1.2,
-                smoothWheel: true,
+                duration: reduceMotion ? 0 : 1.2,
+                smoothWheel: !reduceMotion,
                 syncTouch: false,
                 anchors: true,
             }}
