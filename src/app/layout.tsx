@@ -1,36 +1,35 @@
 import type { Metadata, Viewport } from "next";
-import "bootstrap/dist/css/bootstrap.min.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import BootstrapClient from "@/hooks/BootstrapClient";
 import SmoothScroll from "@/hooks/SmoothScroll";
 import "./globals.scss";
 
-// Absolute base for share-image URLs: Vercel and Netlify both expose the live domain.
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : process.env.URL;
+import { siteUrl } from "@/data/site";
+
+const title = "Mohamed Matter — Product Designer & Design Engineer";
+const description =
+    "Product Designer & Design Engineer in Abu Dhabi with 5+ years turning complex business requirements into intuitive digital products — government platforms, dashboards, SaaS, fintech, and mobile apps.";
 
 export const metadata: Metadata = {
-    ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
-    title: "Mohamed Matter — Design Engineer",
-    description:
-        "Mohamed Matter is a Design Engineer in Abu Dhabi with 5+ years designing and building government, AI, fintech, SaaS, and healthcare products in code.",
+    metadataBase: new URL(siteUrl),
+    title,
+    description,
     authors: [{ name: "Mohamed Matter" }],
+    alternates: { canonical: "/" },
     // Link previews when the site is shared on LinkedIn, WhatsApp, X, etc.
-    // On Vercel, Next.js resolves relative URLs against the production domain.
     openGraph: {
-        type: "website",
-        title: "Mohamed Matter — Design Engineer",
-        description:
-            "Design Engineer in Abu Dhabi turning complex products into clear experiences across government, AI, fintech, SaaS, and healthcare.",
+        type: "profile",
+        url: "/",
+        title,
+        description,
         siteName: "Mohamed Matter",
+        locale: "en_US",
     },
     twitter: {
         card: "summary_large_image",
-        title: "Mohamed Matter — Design Engineer",
-        description:
-            "Design Engineer in Abu Dhabi turning complex products into clear experiences.",
+        title,
+        description,
     },
     // The site ships its own EN/DE/AR; browser auto-translate rewrites DOM
     // nodes React owns and crashes reconciliation (removeChild NotFoundError).
@@ -44,7 +43,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
     width: "device-width",
     initialScale: 1,
-    maximumScale: 1,
+    // No maximumScale: blocking pinch-zoom fails WCAG 1.4.4 (Resize Text).
+    themeColor: "#0a0a0a",
 };
 
 export default function RootLayout({

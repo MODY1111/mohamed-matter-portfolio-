@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 type Props = {
   showCloudItem?: boolean;
@@ -14,10 +15,17 @@ export function BodyBackground({
   videoSrc = "/assets/images/overlay-2.mp4",
 }: Props = {}) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const reduceMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+
+    // Reduced motion: hold the background on a still frame instead of looping.
+    if (reduceMotion) {
+      video.pause();
+      return;
+    }
 
     // Some mobile browsers (Data Saver / low-power mode) ignore the
     // autoplay attribute and leave the native play button showing even
@@ -32,19 +40,19 @@ export function BodyBackground({
       document.removeEventListener("touchstart", tryPlay);
       document.removeEventListener("click", tryPlay);
     };
-  }, [videoSrc]);
+  }, [videoSrc, reduceMotion]);
 
   return (
     <div className={`body-background${containerClass ? " " + containerClass : ""}`}>
       {showCloudItem && (
         <div className="bg-item">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img loading="lazy" width={1440} height={900} src="/assets/images/item/cloud-bg.png" alt="background" />
+          <img loading="lazy" width={1440} height={900} src="/assets/images/item/cloud-bg.png" alt="" aria-hidden="true" />
         </div>
       )}
       {showVideo && (
         <div className="bg-video video-dark">
-          <video ref={videoRef} className="video" muted autoPlay loop playsInline preload="auto">
+          <video ref={videoRef} className="video" muted autoPlay={!reduceMotion} loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}>
             <source src={videoSrc} type="video/mp4" />
           </video>
           <div className="overlay-1" />

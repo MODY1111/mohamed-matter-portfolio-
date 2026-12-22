@@ -1,6 +1,7 @@
 "use client";
 
 import { ImageSwitch } from "@/components/ImageSwitch";
+import { profile } from "@/data/profile";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { translations } from "@/i18n/translations";
 
@@ -36,6 +37,25 @@ export function Footer() {
           </div>
         </a>
       </div>
+      <nav className="foot-links effectFade fadeUp no-div" aria-label={t.footer.linksLabel}>
+        <a href={`mailto:${profile.email}`} className="text-body-3 link text-black-72">
+          {t.footer.email}
+        </a>
+        {profile.socials.map((s) => (
+          <a
+            key={s.label}
+            href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-body-3 link text-black-72"
+          >
+            {s.label}
+          </a>
+        ))}
+        <a href="/Mohamed_Matter_CV.pdf" download className="text-body-3 link text-black-72">
+          {t.sidebar.downloadCv}
+        </a>
+      </nav>
       <div className="foot-bottom">
         <p className="text-nocopy text-black-56 effectFade fadeUp no-div">
           {t.footer.rights} <br />© {new Date().getFullYear()} Mohamed Matter

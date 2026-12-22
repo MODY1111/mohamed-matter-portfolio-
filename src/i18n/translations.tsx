@@ -7,32 +7,34 @@ export const translations = {
             downloadCv: "Download CV",
         },
         intro: {
-            duty: "Design Engineer",
-            headlineStart: "I turn complex ",
-            headlineProducts: "products",
-            headlineAmp: "into clear",
-            headlineEnd: " experiences",
+            duty: "Product Designer & Design Engineer",
+            headlineStart: "Designing complex ",
+            headlineProducts: "products.",
+            headlineAmp: "Building meaningful",
+            headlineEnd: " experiences.",
             years: "Years of experience",
-            projects: "Product Case Studies",
+            projects: "Selected projects",
         },
         about: {
             tag: "About",
             title: (
                 <>
-                    A designer who builds in code
+                    Clarity for complex products, from discovery to delivery
                 </>
             ),
             desc: (
                 <>
-                    I started in software houses in Cairo and now design government and enterprise platforms in Abu Dhabi — products where one confusing screen costs real people real time. <br />
+                    For 5+ years I&apos;ve designed digital products — mobile apps, SaaS platforms, dashboards, kiosks, and government and enterprise systems. I started at software houses in Cairo and now work in Abu Dhabi as the sole UI/UX designer at MVP – Application &amp; Game Design, across 10 client products. <br />
                     <br />
-                    As the only designer on my team, I own the work end to end: discovery with stakeholders, untangling messy workflows, building design systems, and writing the front end myself so it ships exactly the way it was designed.
+                    I own each project end to end: joining client discovery, turning requirements into user flows and wireframes, simplifying the workflows staff and customers struggle with, and designing the final interface. I build design systems so products scale consistently — including the Awqaf platform&apos;s, created from scratch with Figma Variables, Components, and Design Tokens. <br />
+                    <br />
+                    I work side by side with developers, project managers, and business stakeholders, and stay involved after handoff — reviewing builds against the designs before release. I also build coded prototypes and sites, like this one, with HTML, CSS, React, and AI-assisted tools.
                 </>
             ),
         },
         aboutLanguages: {
             label: "Languages",
-            items: ["Arabic — Native", "English — Professional", "German — Learning (A1)"],
+            items: ["Arabic — Native", "English — Professional", "German — Learning (A2)"],
         },
         experience: { tag: "Experience" },
         education: { tag: "Education" },
@@ -45,13 +47,14 @@ export const translations = {
             year: "Year",
             role: "Role",
             viewCase: "View Case Study",
+            viewProject: "View Project",
         },
         services: { tag: "What I Bring" },
         tech: {
-            tag: "Tools",
+            tag: "Skills & Tools",
             title: (
                 <>
-                    The tools and skills behind every product I design
+                    The skills and tools behind every product I design
                 </>
             ),
         },
@@ -59,11 +62,12 @@ export const translations = {
             tag: "Trusted to Design Products For",
             title: (
                 <>
-                    Organizations I&apos;ve worked with
+                    Organizations and products I&apos;ve designed for
                 </>
             ),
-            completed: "Product case studies",
+            completed: "Selected projects",
             happy: "Across government, fintech, SaaS, and healthcare",
+            note: "Client and product work — not employers. My employment history is listed under Experience.",
         },
         contact: {
             tag: "Contact",
@@ -74,7 +78,10 @@ export const translations = {
             ),
             namePlaceholder: "Your Name *",
             emailPlaceholder: "Email Address *",
-            messagePlaceholder: "Project Description",
+            messagePlaceholder: "Role, project, or message",
+            nameLabel: "Your name",
+            emailLabel: "Your email address",
+            messageLabel: "Message",
             sending: "Sending...",
             send: "Send Message",
             success: "Thanks for reaching out! Your message has been sent — I'll get back to you soon.",
@@ -88,6 +95,8 @@ export const translations = {
             quote: "The best interface is the one nobody has to think about.",
             quoteAuthor: "Mohamed Matter",
             rights: "All rights reserved",
+            linksLabel: "Professional links",
+            email: "Email",
         },
     },
     de: {
@@ -98,32 +107,34 @@ export const translations = {
             downloadCv: "Lebenslauf herunterladen",
         },
         intro: {
-            duty: "Design Engineer",
-            headlineStart: "Ich verwandle komplexe ",
-            headlineProducts: "Produkte",
-            headlineAmp: "in klare",
-            headlineEnd: " Erlebnisse",
+            duty: "Product Designer & Design Engineer",
+            headlineStart: "Komplexe ",
+            headlineProducts: "Produkte gestalten.",
+            headlineAmp: "Sinnvolle Erlebnisse",
+            headlineEnd: " schaffen.",
             years: "Jahre Erfahrung",
-            projects: "Produkt-Case-Studies",
+            projects: "Ausgewählte Projekte",
         },
         about: {
             tag: "Über mich",
             title: (
                 <>
-                    Ein Designer, der in Code gestaltet
+                    Klarheit für komplexe Produkte — von der Discovery bis zur Auslieferung
                 </>
             ),
             desc: (
                 <>
-                    Angefangen habe ich in Softwarehäusern in Kairo; heute gestalte ich Behörden- und Unternehmensplattformen in Abu Dhabi — Produkte, bei denen ein unklarer Screen echte Menschen echte Zeit kostet. <br />
+                    Seit über 5 Jahren gestalte ich digitale Produkte — Mobile Apps, SaaS-Plattformen, Dashboards, Kiosk-Anwendungen sowie Behörden- und Unternehmenssysteme. Angefangen habe ich in Softwarehäusern in Kairo; heute arbeite ich in Abu Dhabi als einziger UI/UX-Designer bei MVP – Application &amp; Game Design und betreue 10 Kundenprodukte. <br />
                     <br />
-                    Als einziger Designer im Team verantworte ich die Arbeit von Anfang bis Ende: Discovery mit Stakeholdern, komplexe Abläufe entwirren, Design-Systeme aufbauen — und das Frontend selbst umsetzen, damit alles genau so live geht, wie es gestaltet wurde.
+                    Ich verantworte jedes Projekt von Anfang bis Ende: Discovery mit Kunden, Anforderungen in User Flows und Wireframes übersetzen, schwierige Arbeitsabläufe vereinfachen und das finale Interface gestalten. Ich baue Design-Systeme, damit Produkte konsistent wachsen — darunter das der Awqaf-Plattform, von Grund auf mit Figma Variables, Components und Design Tokens erstellt. <br />
+                    <br />
+                    Ich arbeite eng mit Entwicklern, Projektmanagern und Fachbereichen zusammen und bleibe auch nach der Übergabe dabei — ich prüfe Builds vor dem Release gegen das Design. Außerdem baue ich Code-Prototypen und Websites wie diese mit HTML, CSS, React und KI-gestützten Tools.
                 </>
             ),
         },
         aboutLanguages: {
             label: "Sprachen",
-            items: ["Arabisch — Muttersprache", "Englisch — fließend (beruflich)", "Deutsch — lerne ich (A1)"],
+            items: ["Arabisch — Muttersprache", "Englisch — fließend (beruflich)", "Deutsch — lerne ich (A2)"],
         },
         experience: { tag: "Erfahrung" },
         education: { tag: "Ausbildung" },
@@ -136,13 +147,14 @@ export const translations = {
             year: "Jahr",
             role: "Rolle",
             viewCase: "Case Study ansehen",
+            viewProject: "Projekt ansehen",
         },
         services: { tag: "Was ich mitbringe" },
         tech: {
-            tag: "Werkzeuge",
+            tag: "Skills & Tools",
             title: (
                 <>
-                    Die Werkzeuge und Fähigkeiten hinter{" "} jedem Produkt, das ich gestalte
+                    Die Fähigkeiten und Werkzeuge hinter{" "} jedem Produkt, das ich gestalte
                 </>
             ),
         },
@@ -150,11 +162,12 @@ export const translations = {
             tag: "Vertraut für die Gestaltung von Produkten",
             title: (
                 <>
-                    Organisationen, mit denen ich gearbeitet habe
+                    Organisationen und Produkte, für die ich gestaltet habe
                 </>
             ),
-            completed: "Produkt-Case-Studies",
+            completed: "Ausgewählte Projekte",
             happy: "In Behörden, Fintech, SaaS und Gesundheitswesen",
+            note: "Kunden- und Produktarbeit — keine Arbeitgeber. Meine Anstellungen stehen unter Erfahrung.",
         },
         contact: {
             tag: "Kontakt",
@@ -165,7 +178,10 @@ export const translations = {
             ),
             namePlaceholder: "Ihr Name *",
             emailPlaceholder: "E-Mail-Adresse *",
-            messagePlaceholder: "Projektbeschreibung",
+            messagePlaceholder: "Rolle, Projekt oder Nachricht",
+            nameLabel: "Ihr Name",
+            emailLabel: "Ihre E-Mail-Adresse",
+            messageLabel: "Nachricht",
             sending: "Wird gesendet...",
             send: "Nachricht senden",
             success: "Vielen Dank für Ihre Nachricht! Sie wurde erfolgreich gesendet — ich melde mich in Kürze bei Ihnen.",
@@ -179,6 +195,8 @@ export const translations = {
             quote: "Das beste Interface ist das, über das niemand nachdenken muss.",
             quoteAuthor: "Mohamed Matter",
             rights: "Alle Rechte vorbehalten",
+            linksLabel: "Berufliche Links",
+            email: "E-Mail",
         },
     },
     ar: {
@@ -189,32 +207,34 @@ export const translations = {
             downloadCv: "تحميل السيرة الذاتية",
         },
         intro: {
-            duty: "مهندس تصميم",
-            headlineStart: "أُحوّل المنتجات ",
-            headlineProducts: "المعقدة",
-            headlineAmp: "إلى تجارب",
-            headlineEnd: " واضحة",
+            duty: "مصمم منتجات ومهندس تصميم",
+            headlineStart: "أصمم المنتجات ",
+            headlineProducts: "المعقدة.",
+            headlineAmp: "وأبني تجارب",
+            headlineEnd: " ذات معنى.",
             years: "سنوات الخبرة",
-            projects: "دراسات حالة منتج",
+            projects: "مشاريع مختارة",
         },
         about: {
             tag: "نبذة عني",
             title: (
                 <>
-                    مصمم يبني تصميمه بالكود
+                    وضوح للمنتجات المعقدة، من الاكتشاف حتى التسليم
                 </>
             ),
             desc: (
                 <>
-                    بدأت في شركات برمجيات في القاهرة، واليوم أصمم منصات حكومية ومؤسسية في أبوظبي — منتجات تكلّف فيها شاشة واحدة غير واضحة أناسًا حقيقيين وقتًا حقيقيًا. <br />
+                    على مدى أكثر من 5 سنوات صممت منتجات رقمية — تطبيقات موبايل، ومنصات SaaS، ولوحات تحكم، وأنظمة أكشاك، وأنظمة حكومية ومؤسسية. بدأت في شركات برمجيات في القاهرة، وأعمل اليوم في أبوظبي كمصمم UI/UX الوحيد في MVP – Application &amp; Game Design عبر 10 منتجات لعملاء. <br />
                     <br />
-                    بصفتي المصمم الوحيد في فريقي، أتولى العمل من البداية للنهاية: الاكتشاف مع أصحاب المصلحة، وتبسيط مسارات العمل المعقدة، وبناء أنظمة التصميم، وكتابة الواجهة الأمامية بنفسي حتى يُطلق المنتج تمامًا كما صُمم.
+                    أتولى كل مشروع من البداية للنهاية: المشاركة في اكتشاف احتياجات العميل، وتحويل المتطلبات إلى مسارات مستخدم ومخططات أولية، وتبسيط مسارات العمل الصعبة، وتصميم الواجهة النهائية. أبني أنظمة تصميم تحافظ على تناسق المنتج مع نموه — منها نظام منصة أوقاف الذي بنيته من الصفر باستخدام Figma Variables وComponents وDesign Tokens. <br />
+                    <br />
+                    أعمل جنبًا إلى جنب مع المطورين ومديري المشاريع وأصحاب المصلحة، وأبقى مشاركًا بعد التسليم بمراجعة التنفيذ مقابل التصميم قبل الإطلاق. كما أبني نماذج أولية ومواقع بالكود، مثل هذا الموقع، باستخدام HTML وCSS وReact وأدوات الذكاء الاصطناعي.
                 </>
             ),
         },
         aboutLanguages: {
             label: "اللغات",
-            items: ["العربية — اللغة الأم", "الإنجليزية — مستوى مهني", "الألمانية — أتعلمها (A1)"],
+            items: ["العربية — اللغة الأم", "الإنجليزية — مستوى مهني", "الألمانية — أتعلمها (A2)"],
         },
         experience: { tag: "الخبرة" },
         education: { tag: "التعليم" },
@@ -227,13 +247,14 @@ export const translations = {
             year: "السنة",
             role: "الدور",
             viewCase: "عرض دراسة الحالة",
+            viewProject: "عرض المشروع",
         },
         services: { tag: "ما أقدمه" },
         tech: {
-            tag: "الأدوات",
+            tag: "المهارات والأدوات",
             title: (
                 <>
-                    الأدوات والمهارات وراء{" "} كل منتج أصممه
+                    المهارات والأدوات وراء{" "} كل منتج أصممه
                 </>
             ),
         },
@@ -241,11 +262,12 @@ export const translations = {
             tag: "موثوق لتصميم المنتجات",
             title: (
                 <>
-                    مؤسسات عملت معها
+                    مؤسسات ومنتجات صممت لها
                 </>
             ),
-            completed: "دراسات حالة منتج",
+            completed: "مشاريع مختارة",
             happy: "في قطاعات الحكومة، التقنية المالية، البرمجيات كخدمة، والرعاية الصحية",
+            note: "أعمال لعملاء ومنتجات — وليست جهات توظيف. تاريخي الوظيفي مذكور في قسم الخبرة.",
         },
         contact: {
             tag: "تواصل",
@@ -256,7 +278,10 @@ export const translations = {
             ),
             namePlaceholder: "اسمك *",
             emailPlaceholder: "البريد الإلكتروني *",
-            messagePlaceholder: "وصف المشروع",
+            messagePlaceholder: "الدور أو المشروع أو رسالتك",
+            nameLabel: "اسمك",
+            emailLabel: "بريدك الإلكتروني",
+            messageLabel: "الرسالة",
             sending: "جارٍ الإرسال...",
             send: "إرسال الرسالة",
             success: "شكرًا لتواصلك! تم إرسال رسالتك بنجاح، وسأرد عليك قريبًا.",
@@ -270,6 +295,8 @@ export const translations = {
             quote: "أفضل واجهة هي التي لا يحتاج أحد للتفكير فيها.",
             quoteAuthor: "Mohamed Matter",
             rights: "جميع الحقوق محفوظة",
+            linksLabel: "روابط مهنية",
+            email: "البريد الإلكتروني",
         },
     },
 } as const;

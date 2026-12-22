@@ -95,7 +95,7 @@ export function Contact() {
       <h4 key={lang} className="s-title letter-space--2 split-text effect-blur-fade" style={{ opacity: 1 }}>
         {t.contact.title}
       </h4>
-      <form className="form-contact" id="contactform" onSubmit={handleSubmit} noValidate>
+      <form className="form-contact" id="contactform" onSubmit={handleSubmit} noValidate aria-live="polite">
         {status === "success" && (
           <div className="flat-alert msg-success" style={{ marginBottom: 16 }}>
             {t.contact.success}
@@ -114,12 +114,15 @@ export function Contact() {
         )}
         <div className="form-content effectFade fadeUp no-div">
           <fieldset className="field-ip">
-            <input type="text" name="name" id="name" placeholder={t.contact.namePlaceholder} required />
+            <label htmlFor="name" className="visually-hidden">{t.contact.nameLabel}</label>
+            <input type="text" name="name" id="name" autoComplete="name" placeholder={t.contact.namePlaceholder} required />
           </fieldset>
           <fieldset className="field-ip">
-            <input type="email" name="email" id="email" placeholder={t.contact.emailPlaceholder} required />
+            <label htmlFor="email" className="visually-hidden">{t.contact.emailLabel}</label>
+            <input type="email" name="email" id="email" autoComplete="email" placeholder={t.contact.emailPlaceholder} required />
           </fieldset>
           <fieldset className="field-ip">
+            <label htmlFor="message" className="visually-hidden">{t.contact.messageLabel}</label>
             <input type="text" name="message" id="message" placeholder={t.contact.messagePlaceholder} />
           </fieldset>
         </div>
@@ -152,6 +155,14 @@ export function Contact() {
             className="tf-btn animate-btn animate-dark"
           >
             <span className="text-body-3">LinkedIn</span>
+          </a>
+          <a
+            href={profile.behance}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="tf-btn animate-btn animate-dark"
+          >
+            <span className="text-body-3">Behance</span>
           </a>
           <a href="/Mohamed_Matter_CV.pdf" download className="tf-btn animate-btn animate-dark">
             <span className="text-body-3">{t.sidebar.downloadCv}</span>

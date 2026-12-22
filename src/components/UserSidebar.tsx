@@ -122,14 +122,16 @@ export function UserSidebar({ variant = "v1" }: UserSidebarProps) {
                     </p>
                     <div className="br-line" />
                     <div className="action-group">
-                        <a href={`mailto:${profile.email}`} className="tf-btn-action">
-                            <span className="ic-wrap">
+                        {/* Goes to the contact section (form, email, LinkedIn, CV):
+                            a bare mailto: does nothing for visitors without a mail app. */}
+                        <a href="#contact" className="tf-btn-action scroll-link">
+                            <span className="ic-wrap" aria-hidden="true">
                                 <i className="icon icon-arrow-right-top" />
                             </span>
                             <span className="text text-body-3 letter-space--05 fw-medium">
                                 {t.sidebar.talk}
                             </span>
-                            <span className="ic-wrap">
+                            <span className="ic-wrap" aria-hidden="true">
                                 <i className="icon icon-arrow-right-top" />
                             </span>
                         </a>

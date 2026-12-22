@@ -207,3 +207,66 @@ body {
     }
 }
 [dir="rtl"] .tf-footer .footer-name-mark { direction: ltr; justify-content: flex-end; }
+
+/* ===================== Portfolio audit additions (2026-12) ===================== */
+
+/* Keyboard focus: visible ring for keyboard users only (mouse clicks unaffected). */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Experience: impact bullets under each role */
+.timeline-highlights {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: disc;
+  li {
+    display: list-item;
+    list-style: disc;
+  }
+  li::marker { color: var(--primary); }
+}
+[dir="rtl"] .timeline-highlights {
+  padding-left: 0;
+  padding-right: 18px;
+}
+
+/* Skills: short context line under a category label */
+.tool-category_note {
+  margin: -4px 0 14px;
+  max-width: 36em;
+}
+.tech-list + .tool-skill-list {
+  margin-top: 24px;
+}
+
+/* Trust section: organisation + what the work was */
+.org-tag-list .org-tag {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.org-tag_context {
+  line-height: 1.35;
+}
+.org-note {
+  margin: 20px 0 0;
+  max-width: 40em;
+}
+
+/* Footer: professional links */
+.tf-footer .foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-bottom: 24px;
+}

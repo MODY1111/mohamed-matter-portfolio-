@@ -28,7 +28,8 @@ export const works: Work[] = [
     },
     year: "2026",
     role: uiuxRole,
-    tags: ["Care Marketplace", "Mobile App", "UX Case Study"],
+    // Confirmed: client project delivered through MVP (not self-initiated).
+    tags: ["Client Project · MVP", "Care Marketplace", "Mobile App", "UX Case Study"],
     image: "/assets/images/section/work-sitt.jpg",
     logo: "/assets/images/logo/logo-mvp-dark.svg",
     link: "/sitt",
