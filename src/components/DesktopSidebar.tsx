@@ -28,14 +28,27 @@ export function DesktopSidebar({ positionClass = "pst-v1" }: DesktopSidebarProps
   return (
     <div className={`sidebar-tools ${positionClass}`}>
       <div className="nav-top">
-        <div className={`tf-btn-icon toggle-switch-mode${mounted && theme === "dark" ? " active" : ""}`} onClick={handleToggle}>
+        <div
+          className={`tf-btn-icon toggle-switch-mode${mounted && theme === "dark" ? " active" : ""}`}
+          onClick={handleToggle}
+          role="button"
+          tabIndex={0}
+          aria-label="Toggle light and dark mode"
+          aria-pressed={mounted ? theme === "dark" : undefined}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handleToggle();
+            }
+          }}
+        >
           <i className="icon icon-light" />
         </div>
       </div>
       <ul className="nav-list">
         {navItems.map((item, i) => (
             <li  key={item.href + i} className="nav-item">
-              <a href={item.href} className="item-link scroll-link">
+              <a href={item.href} className="item-link scroll-link" aria-label={item.label[lang]}>
                 <i className={`icon ${item.icon}`} />
                 <p className="tool-tip text-caption">{item.label[lang]}</p>
               </a>

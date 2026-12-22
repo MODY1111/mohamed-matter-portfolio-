@@ -31,7 +31,8 @@ export function Intro() {
             <h1 className="intro-title letter-space--2 ">
                 {t.intro.headlineStart}
                 <span className="is-bg">{t.intro.headlineProducts}</span>{" "}
-                <br className="d-none d-sm-block" />
+                {/* Two sentences: always break between them. */}
+                <br />
                 <span className="type-2 is-bg">{t.intro.headlineAmp}</span>
                 {t.intro.headlineEnd}
             </h1>
@@ -112,7 +113,6 @@ export function Intro() {
                         <span className="number" data-speed="1000" data-to={works.length}>
                             {works.length}
                         </span>
-                        +
                     </p>
                     <p className="text text-black-56 text-body-3">
                         {t.intro.projects}

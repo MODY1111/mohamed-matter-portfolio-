@@ -25,7 +25,6 @@ export function Testimonials() {
                 <span className="number" data-speed="1000" data-to={works.length}>
                   {works.length}
                 </span>
-                +
               </p>
               <p className="text text-black-56">{t.testimonials.completed}</p>
             </div>
@@ -39,10 +38,18 @@ export function Testimonials() {
       <ul className="org-tag-list effectFade fadeUp no-div">
         {organizations.map((org) => (
           <li key={org.name} className="org-tag text-body-1 fw-medium text-black-72">
-            {org.name}
+            <span className="org-tag_name">{org.name}</span>
+            {org.context && (
+              <span className="org-tag_context text-body-3 fw-normal text-black-56">
+                {org.context[lang]}
+              </span>
+            )}
           </li>
         ))}
       </ul>
+      <p className="org-note text-body-3 text-black-56 effectFade fadeUp no-div">
+        {t.testimonials.note}
+      </p>
     </div>
   );
 }

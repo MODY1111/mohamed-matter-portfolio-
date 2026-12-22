@@ -1,11 +1,11 @@
 "use client";
 
 import { ImageSwitch } from "@/components/ImageSwitch";
-import { techStack, toolSkills, toolCategoryLabels, type ToolCategory } from "@/data/tech";
+import { techStack, toolSkills, toolCategoryLabels, toolCategoryNotes, type ToolCategory } from "@/data/tech";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { translations } from "@/i18n/translations";
 
-const categoryOrder: ToolCategory[] = ["design", "product", "collaboration", "ai"];
+const categoryOrder: ToolCategory[] = ["product", "engineering", "collaboration", "tools"];
 
 export function Tech() {
     const { lang } = useLanguage();
@@ -31,6 +31,11 @@ export function Tech() {
                             <p className="tool-category_label text-caption fw-medium text-black-56">
                                 {toolCategoryLabels[category][lang]}
                             </p>
+                            {toolCategoryNotes[category] && (
+                                <p className="tool-category_note text-body-3 text-black-56">
+                                    {toolCategoryNotes[category]?.[lang]}
+                                </p>
+                            )}
 
                             {tools.length > 0 && (
                                 <ul className="tech-list">

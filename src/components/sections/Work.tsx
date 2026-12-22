@@ -14,33 +14,40 @@ export function Work() {
     const moreWorks = works.filter((w) => !w.featured);
     const platformHighlight = awards.find((a) => a.highlight);
 
-    const renderCard = (w: (typeof works)[number], i: number) => (
+    const renderCard = (w: (typeof works)[number], i: number) => {
+        // Internal case studies (e.g. /sitt) open in the same tab; external
+        // project pages (Behance, live sites) open in a new one.
+        const isInternal = w.link.startsWith("/");
+        const linkProps = isInternal
+            ? {}
+            : { target: "_blank", rel: "noopener noreferrer" };
+        const cta = isInternal ? t.work.viewCase : t.work.viewProject;
+        return (
         <div className="sticky-item" key={w.title}>
                         <div className="wg-work effectFade fadeUp mobile-reveal no-div">
                             <a
                                 className="work-image"
                                 href={w.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`${t.work.viewCase}: ${w.title}`}
+                                {...linkProps}
+                                aria-label={`${cta}: ${w.title}`}
                             >
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <Image
                                     width={700}
                                     height={427}
                                     src={w.image}
-                                    alt={w.title}
+                                    alt={`${w.title} — ${w.tags.join(", ")}`}
+                                    sizes="(max-width: 991px) 100vw, 700px"
                                 />
                             </a>
                             <div className="wrap">
                                 <div className="work-content">
                                     <div className="w-image">
-                                        {/* eslint-disable-next-line @next/next/no-img-element */}
                                         <Image
                                             width={468}
                                             height={856}
                                             src={w.image}
-                                            alt={w.title}
+                                            alt=""
+                                            sizes="(max-width: 991px) 100vw, 468px"
                                         />
                                     </div>
                                     <div className="content">
@@ -52,7 +59,7 @@ export function Work() {
                                                     width={65}
                                                     height={32}
                                                     src={w.logo}
-                                                    alt="logo"
+                                                    alt=""
                                                 />
                                             </div>
                                             <h4 className="w-title letter-space--2 text-white-72">
@@ -97,15 +104,15 @@ export function Work() {
                                             <div className="group-action">
                                                 <a
                                                     href={w.link}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
+                                                    {...linkProps}
                                                     className="tf-btn-action style-white"
+                                                    aria-label={`${cta}: ${w.title}`}
                                                 >
-                                                    <span className="ic-wrap">
+                                                    <span className="ic-wrap" aria-hidden="true">
                                                         <i className="icon icon-arrow-right-top" />
                                                     </span>
                                                     <span className="text text-body-3 letter-space--05 fw-medium">
-                                                        {t.work.viewCase}
+                                                        {cta}
                                                     </span>
                                                     <span className="ic-wrap">
                                                         <i className="icon icon-arrow-right-top" />
@@ -130,7 +137,8 @@ export function Work() {
                             </div>
                         </div>
                     </div>
-    );
+        );
+    };
 
     return (
         <div id="work" className="section-work flat-spacing">
